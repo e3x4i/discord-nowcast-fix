@@ -26,9 +26,9 @@ func t(ruText, enText string) string {
 }
 
 var text = struct {
-	AlreadyRunning, NothingPlaying, DiscordOff, DiscordDenied, HiddenUntil, MediaUnavailable, OwnShown, Starting      string
-	HideHour, ShowAgain, OwnToggle, Autostart, OpenConfig, OpenLog, Diagnostics, UpdateAvailable, Exit string
-	Paused, ListenOn, WatchOn, FindOnYouTube, Music                                                       string
+	AlreadyRunning, NothingPlaying, DiscordOff, DiscordDenied, HiddenUntil, MediaUnavailable, OwnShown, Starting string
+	HideHour, ShowAgain, OwnToggle, Autostart, OpenConfig, OpenLog, Diagnostics, UpdateAvailable, Exit           string
+	Paused, ListenOn, WatchOn, FindOnYouTube, Music                                                              string
 }{
 	AlreadyRunning:   t("discord-nowcast уже работает.", "discord-nowcast is already running."),
 	NothingPlaying:   t("Ничего не играет", "Nothing is playing"),
