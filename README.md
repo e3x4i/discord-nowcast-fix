@@ -34,4 +34,6 @@ Run `powershell -NoProfile -ExecutionPolicy Bypass -File build-installer.ps1` fr
 
 ## License
 
+Discord Nowcast Fix is based on the original [discord-nowcast](https://github.com/playsin333/discord-nowcast).
+
 MIT. See [LICENSE](LICENSE) for the original copyright and license notice.
