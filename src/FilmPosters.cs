@@ -11,7 +11,7 @@ namespace Nowcast
         // Windows supplies the page title, but no tab URL. Require the browser
         // and the full title pattern before sending anything to Wikipedia.
         static readonly Regex RezkaTitle = new Regex(
-            @"^смотреть\s+фильм\s+(.+?)\s+онлайн(?:\s+бесплатно)?\s+в\s+хорошем\s+качестве$",
+            @"^смотреть\s+фильм\s+(.+?)\s+онлайн(?:\s+бесплатно)?\s+в\s+хорошем\s+качестве(?:\s+в\s+озвучке\s+\S.*?)?$",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         static readonly Regex FilmQualifier = new Regex(
             @"\s*\(фильм(?:,\s*\d{4})?\)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);

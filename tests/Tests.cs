@@ -138,6 +138,13 @@ namespace Nowcast
             var track = Track("chrome.exe", "", "Смотреть фильм Пока не сыграл в ящик онлайн бесплатно в хорошем качестве");
             var title = FilmPosters.Title(track);
             Check(title == "Пока не сыграл в ящик", "browser title has a film name");
+            var dubbed = Track("chrome.exe", "", "Смотреть фильм Джон Уик 4 онлайн бесплатно в хорошем качестве в озвучке Украинский дубляж");
+            var rules = new TitleRules(Path.Combine(Log.Folder, "title-rules.json"));
+            Check(FilmPosters.Title(dubbed) == "Джон Уик 4" && rules.Clean(dubbed) == "Джон Уик 4",
+                "dubbed film uses the same clean name for the status and poster without a saved rule");
+            var dashed = Track("chrome.exe", "", "Смотреть фильм Миссия — Невыполнима онлайн в хорошем качестве в озвучке Оригинал");
+            typeof(Media).GetMethod("Repair", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { dashed });
+            Check(dashed.Artist == "" && FilmPosters.Title(dashed) == "Миссия — Невыполнима", "a film subtitle is not mistaken for an artist");
             Check(FilmPosters.Title(Track("chrome.exe", "", "Пока не сыграл в ящик")) == null, "ordinary browser title is ignored");
             var reply = @"{""query"":{""pages"":[
                 {""title"":""Пока не сыграл в ящик (песня)"",""index"":1,""thumbnail"":{""source"":""https://upload.wikimedia.org/song.png""}},
@@ -164,8 +171,8 @@ namespace Nowcast
             Check(rules.Clean(original) == "Пока не сыграл в ящик" && rules.Clean(next) == "Побег из Шоушенка", "reloaded rule keeps each movie title");
             var other = Track("firefox.exe", "", next.Title);
             var unrelated = Track("chrome.exe", "", "Смотреть фильм о космосе");
-            Check(rules.Clean(other) == other.Title && rules.Clean(unrelated) == unrelated.Title, "require matching app and both title fragments");
-            Check(rules.RemoveMatch(next) && new TitleRules(path).Clean(next) == next.Title, "removing a rule persists");
+            Check(!rules.HasMatch(other) && rules.Clean(unrelated) == unrelated.Title, "require matching app and both title fragments");
+            Check(rules.RemoveMatch(next) && !new TitleRules(path).HasMatch(next), "removing a rule persists");
         }
 
         static void ActiveMediaEdit()

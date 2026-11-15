@@ -164,7 +164,7 @@ namespace Nowcast
             var artist = track.Artist.Trim();
             var title = junk.Replace(track.Title, "").Trim();
             // Browser tabs often give no artist and "Artist - Title" as the title.
-            if (artist == "")
+            if (artist == "" && FilmPosters.Title(track) == null)
             {
                 var match = dashed.Match(title);
                 if (match.Success)

@@ -3,6 +3,7 @@
 - Start in the tray by default when Windows signs in and Nowcast autostart is enabled.
 - Added a setting to show the main window at Windows sign-in.
 - The installer migrates an existing autostart entry for its installed copy.
+- Clean Rezka film titles automatically and find posters when the page title includes a dubbing label.
 
 
 ## 1.7.2

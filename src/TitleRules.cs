@@ -62,7 +62,7 @@ namespace Nowcast
 
         public string Clean(Track track)
         {
-            return Match(Volatile.Read(ref rules), track).Value ?? track.Title;
+            return Match(Volatile.Read(ref rules), track).Value ?? FilmPosters.Title(track) ?? track.Title;
         }
 
         public bool HasMatch(Track track)
