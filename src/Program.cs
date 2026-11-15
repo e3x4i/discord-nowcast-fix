@@ -16,12 +16,13 @@ namespace Nowcast
     static class Program
     {
         // Raise with every release, together with a CHANGELOG.md entry.
-        public const string Version = "1.7.2";
-        public const string Repo = "Player4121/discord-nowcast-fix";
+        public const string Version = "1.7.3";
+        public const string Repo = "e3x4i/discord-nowcast-fix";
 
         [STAThread]
         static void Main(string[] args)
         {
+            bool windowsStartup = Startup.IsWindowsStartup(args);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
@@ -45,7 +46,7 @@ namespace Nowcast
             }
             if (!isFirst)
             {
-                MessageBox.Show(Text.AlreadyRunning, "discord-nowcast", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (!windowsStartup) MessageBox.Show(Text.AlreadyRunning, "discord-nowcast", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -53,7 +54,7 @@ namespace Nowcast
             Log.Write("discord-nowcast " + Version + " " + Application.ExecutablePath);
             try
             {
-                Application.Run(new TrayApp());
+                Application.Run(new TrayApp(windowsStartup));
             }
             finally
             {

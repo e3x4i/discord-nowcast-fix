@@ -35,15 +35,35 @@ Name: "{autodesktop}\Discord Nowcast Fix"; Filename: "{app}\discord-nowcast.exe"
 Filename: "{app}\discord-nowcast.exe"; Description: "Launch Discord Nowcast Fix"; Flags: postinstall nowait skipifsilent unchecked
 
 [Code]
+const
+  StartupKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
+  StartupName = 'discord-nowcast';
+  StartupArgument = ' --windows-startup';
+
+function InstalledCommand(): String;
+begin
+  Result := '"' + ExpandConstant('{app}\discord-nowcast.exe') + '"';
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Command: String;
+begin
+  if CurStep <> ssPostInstall then
+    Exit;
+  if RegQueryStringValue(HKCU, StartupKey, StartupName, Command) then
+    if CompareText(Command, InstalledCommand()) = 0 then
+      RegWriteStringValue(HKCU, StartupKey, StartupName, InstalledCommand() + StartupArgument);
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
-  StartupCommand: String;
+  Command: String;
 begin
   if CurUninstallStep <> usPostUninstall then
     Exit;
-
-  if RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run',
-    'discord-nowcast', StartupCommand) then
-    if CompareText(StartupCommand, '"' + ExpandConstant('{app}\discord-nowcast.exe') + '"') = 0 then
-      RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'discord-nowcast');
+  if RegQueryStringValue(HKCU, StartupKey, StartupName, Command) then
+    if (CompareText(Command, InstalledCommand()) = 0) or
+       (CompareText(Command, InstalledCommand() + StartupArgument) = 0) then
+      RegDeleteValue(HKCU, StartupKey, StartupName);
 end;

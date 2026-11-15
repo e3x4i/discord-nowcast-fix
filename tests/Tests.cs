@@ -25,6 +25,7 @@ namespace Nowcast
             typeof(Log).GetField("FilePath").SetValue(null, Path.Combine(testFolder, "log.txt"));
             Run("upload username encoding", UploadUsernameEncoding);
             Run("defaults", Defaults);
+            Run("Windows startup in tray and saved preference", StartupInTray);
             Run("activity names, persistence and old configs", ActivityNames);
             Run("cover setting from before", CoverSetting);
             Run("sources", SourcesByApp);
@@ -80,6 +81,23 @@ namespace Nowcast
             Check(settings.CoverSource == "player" && settings.Buttons, "covers from the player and button on");
             Check(settings.InList == "source", "inList is source");
             Check(settings.ActivityNameOverride == null, "registered application name by default");
+        }
+
+        static void StartupInTray()
+        {
+            File.WriteAllText(Settings.FilePath, "{}");
+            var settings = Settings.Load();
+            Check(settings.StartInTray, "old config defaults to tray startup");
+            Check(Startup.CommandFor(@"C:\Program Files\Nowcast\discord-nowcast.exe")
+                == @"""C:\Program Files\Nowcast\discord-nowcast.exe"" --windows-startup", "autostart command quotes the executable");
+            Check(Startup.IsWindowsStartup(new[] { "--windows-startup" }) && !Startup.IsWindowsStartup(new string[0]), "distinguish Windows and manual launch");
+            Check(!Startup.ShowMainWindow(true, settings) && Startup.ShowMainWindow(false, settings), "only Windows startup hides the window by default");
+
+            settings.StartInTray = false;
+            settings.Save();
+            var loaded = Settings.Load();
+            Check(!loaded.StartInTray && Startup.ShowMainWindow(true, loaded), "turning off tray startup persists and shows the window");
+            File.Delete(Settings.FilePath);
         }
 
         static void ActivityNames()

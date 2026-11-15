@@ -23,7 +23,7 @@ namespace Nowcast
         SettingsForm settingsForm;
         OwnForm ownForm;
 
-        public TrayApp()
+        public TrayApp(bool windowsStartup)
         {
             ui.CreateControl();
             // Dark, like Discord: the menu and every submenu.
@@ -75,11 +75,11 @@ namespace Nowcast
                 if (ui.IsHandleCreated) ui.BeginInvoke(new Action(RefreshStatus));
             };
 
-            if (Startup.IsNewInstall) icon.ShowBalloonTip(8000, "discord-nowcast", Text.Running, ToolTipIcon.Info);
-            Startup.Install();
+            if (!windowsStartup && Startup.IsNewInstall) icon.ShowBalloonTip(8000, "discord-nowcast", Text.Running, ToolTipIcon.Info);
+            Startup.Install(windowsStartup);
 
             engine.Start();
-            ShowMain();
+            if (Startup.ShowMainWindow(windowsStartup, engine.Settings)) ShowMain();
         }
 
         void ShowMain()

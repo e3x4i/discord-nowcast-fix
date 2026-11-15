@@ -46,6 +46,7 @@ namespace Nowcast
             "Не загружается картинка? Проверьте журнал.",
             "Picture not uploading? Check the log.");
         public static readonly string Autostart = T("Запускать вместе с Windows", "Start with Windows");
+        public static readonly string StartInTray = T("При входе в Windows запускать в трее", "Start in the tray when signing in to Windows");
         public static readonly string Settings = T("Настройки…", "Settings…");
         public static readonly string ActivityNameLabel = T("Имя приложения в статусе", "Application name in status");
         public static readonly string InvisibleActivityName = T("Невидимое имя", "Invisible name");

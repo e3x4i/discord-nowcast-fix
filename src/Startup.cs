@@ -11,10 +11,26 @@ namespace Nowcast
     {
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
         const string Name = "discord-nowcast";
+        const string StartupArgument = "--windows-startup";
 
         static string Command
         {
-            get { return "\"" + Application.ExecutablePath + "\""; }
+            get { return CommandFor(Application.ExecutablePath); }
+        }
+
+        internal static string CommandFor(string executable)
+        {
+            return "\"" + executable + "\" " + StartupArgument;
+        }
+
+        internal static bool IsWindowsStartup(string[] args)
+        {
+            return Array.IndexOf(args, StartupArgument) >= 0;
+        }
+
+        internal static bool ShowMainWindow(bool windowsStartup, Settings settings)
+        {
+            return !windowsStartup || !settings.StartInTray;
         }
 
         public static bool IsEnabled
@@ -70,11 +86,11 @@ namespace Nowcast
 
         // Remember the choice for the installation, including after moving the exe.
         // Existing installations keep their current autostart setting.
-        public static void Install()
+        public static void Install(bool windowsStartup)
         {
             bool firstRun = !File.Exists(installMarker);
             bool moved = IsNewInstall;
-            if (firstRun)
+            if (firstRun && !windowsStartup)
             {
                 if (MessageBox.Show(Text.AutostartPrompt, "discord-nowcast", MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes) Enable();

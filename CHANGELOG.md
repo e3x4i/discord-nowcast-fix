@@ -1,3 +1,10 @@
+## 1.7.3
+
+- Start in the tray by default when Windows signs in and Nowcast autostart is enabled.
+- Added a setting to show the main window at Windows sign-in.
+- The installer migrates an existing autostart entry for its installed copy.
+
+
 ## 1.7.2
 
 - Added a Windows desktop window, live media editing, and custom covers.

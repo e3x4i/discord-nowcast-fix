@@ -46,6 +46,7 @@ namespace Nowcast
             Padding = new Padding(6, 4, 6, 4),
             Size = new Size(320, 1),
         };
+        readonly Theme.CheckBox startInTray = new Theme.CheckBox { Text = Strings.StartInTray };
         readonly Theme.CheckBox autostart = new Theme.CheckBox { Text = Strings.Autostart };
         bool isLoading;
 
@@ -103,6 +104,7 @@ namespace Nowcast
             layout.Controls.Add(sources);
             layout.Controls.Add(Heading(Strings.ProgramHeading));
             layout.Controls.Add(autostart);
+            layout.Controls.Add(startInTray);
 
 
             var links = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0, 12, 0, 0) };
@@ -164,6 +166,7 @@ namespace Nowcast
             showPaused.CheckedChanged += delegate { Change(s => s.ShowPaused = showPaused.Checked); };
             hideAlbum.CheckedChanged += delegate { Change(s => s.HideAlbum = hideAlbum.Checked); };
             lyrics.CheckedChanged += delegate { Change(s => s.Lyrics = lyrics.Checked); };
+            startInTray.CheckedChanged += delegate { Change(s => s.StartInTray = startInTray.Checked); };
             autostart.CheckedChanged += delegate
             {
                 if (isLoading) return;
@@ -192,6 +195,7 @@ namespace Nowcast
             hideAlbum.Checked = settings.HideAlbum;
             lyrics.Checked = settings.Lyrics;
             autostart.Checked = Startup.IsEnabled;
+            startInTray.Checked = settings.StartInTray;
             fallback.ShowPicture();
 
             RefreshSources();

@@ -8,15 +8,16 @@ Show the media playing in your apps in your Discord profile. Nowcast reads the s
 - Edit the current title, artist, and album. Pick a local cover or paste a direct HTTPS image URL.
 - Save a recurring title trim with **Remember trim**. Nowcast applies it to future titles from the same browser when they match the saved pattern. **Forget rule** removes it.
 - Look up film posters on Wikipedia when a browser reports a title in the Rezka format. A manual cover takes priority.
+- When **Start with Windows** is enabled, Nowcast starts in the tray at sign-in by default. Turn off **Start in the tray when signing in to Windows** in Settings to show the main window at sign-in.
 - Windows updates are manual.
 
-Windows 10 or 11 and the Discord desktop client are required. See [Releases](https://github.com/Player4121/discord-nowcast-fix/releases) for the Windows installer. Close any running copy of Nowcast before installing. The installer runs for the current user and adds a Start menu shortcut.
+Windows 10 or 11 and the Discord desktop client are required. See [Releases](https://github.com/e3x4i/discord-nowcast-fix/releases) for the Windows installer. Close any running copy of Nowcast before installing. The installer runs for the current user and adds a Start menu shortcut.
 
 ## Linux (beta)
 
 The Linux version shows the same kind of Discord activity, including cover art, playback timing, a source button, and a custom status. It reads playback through MPRIS from Spotify, browsers, Telegram, VLC, and other compatible players. If a browser doesn't provide a site address, the activity may show the browser name.
 
-Choose the package for your distribution when Linux assets are available on [Releases](https://github.com/Player4121/discord-nowcast-fix/releases).
+Choose the package for your distribution when Linux assets are available on [Releases](https://github.com/e3x4i/discord-nowcast-fix/releases).
 
 - Ubuntu, Debian, Mint, or Pop!_OS can install the matching `.deb` with `sudo apt install ./discord-nowcast_amd64.deb` on amd64.
 - Fedora and openSUSE can install the matching `.rpm` with their package manager.
