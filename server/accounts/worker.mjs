@@ -1,4 +1,5 @@
 import { covers } from './covers.mjs';
+import { page, language } from './pages.mjs';
 const FLOW_SECONDS = 600;
 const SESSION_SECONDS = 30 * 86400;
 const encoder = new TextEncoder();
@@ -40,14 +41,6 @@ function readCookie(request, name) {
     .find(x => x.startsWith(name + '='))?.slice(name.length + 1);
 }
 
-function html(body, status = 200, headers = {}) {
-  return new Response(`<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Nowcast Fix</title><style>body{margin:0;background:#181818;color:#eee;font:17px system-ui;display:grid;place-items:center;min-height:100vh}main{max-width:420px;margin:24px;padding:32px;background:#252525;border:1px solid #454545;border-radius:20px}h1{font-size:32px}p{line-height:1.6;color:#bbb}a{display:inline-block;padding:12px 18px;border:1px solid #555;border-radius:10px;color:white;text-decoration:none}small{color:#aaa}</style><main>${body}</main></html>`, { status, headers: {
-    'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store',
-    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
-    'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff', ...headers,
-  } });
-}
-
 async function body(request) {
   if (!request.headers.get('Content-Type')?.startsWith('application/json')) throw new Error('invalid_request');
   const reader = request.body?.getReader();
@@ -76,7 +69,8 @@ async function createFlow(env, challenge = null) {
 }
 
 async function authorize(request, env, url) {
-  if (!env.DISCORD_CLIENT_SECRET) return html('<h1>Вхід готується</h1><p>Авторизацію Discord ще не налаштовано.</p>', 503);
+  const lang=language(request,url);
+  if (!env.DISCORD_CLIENT_SECRET) return page({lang,state:'setup',status:503});
   const requested = url.searchParams.get('flow');
   let id;
   if (requested) {
@@ -84,7 +78,9 @@ async function authorize(request, env, url) {
     const flow = await env.DB.prepare('SELECT id FROM login_flows WHERE id = ? AND expires_at > ? AND discord_id IS NULL').bind(requested, now()).first();
     if (!flow) return json({ error: 'expired_flow' }, 400);
     id = flow.id;
-  } else { id = (await createFlow(env)).id; }
+  }
+  if (url.searchParams.get('start') !== '1') return page({lang,flow:requested || ''});
+  if (!id) id = (await createFlow(env)).id;
   const state = random(), verifier = random();
   await env.DB.prepare('UPDATE login_flows SET state_hash = ?, discord_verifier = ? WHERE id = ? AND discord_id IS NULL')
     .bind(await hash(state), verifier, id).run();
@@ -101,13 +97,14 @@ async function authorize(request, env, url) {
 }
 
 async function callback(request, env, url) {
+  const lang=language(request,url);
   const state = url.searchParams.get('state');
   if (!validToken(state) || readCookie(request, '__Host-nowcast-oauth') !== state) return json({ error: 'invalid_state' }, 400);
   const flow = await env.DB.prepare('UPDATE login_flows SET state_hash = NULL WHERE state_hash = ? AND expires_at > ? RETURNING *')
     .bind(await hash(state), now()).first();
   if (!flow) return json({ error: 'expired_flow' }, 400);
   const clear = { 'Set-Cookie': cookie('__Host-nowcast-oauth', '', 0) };
-  if (url.searchParams.has('error')) return html('<h1>Вхід скасовано</h1><p>Можна повернутися до Nowcast і спробувати знову.</p>', 400, clear);
+  if (url.searchParams.has('error')) return page({lang,state:'cancel',flow:flow.id,status:400,headers:clear});
   const code = url.searchParams.get('code');
   const issuer = url.searchParams.get('iss');
   if (!code || code.length > 2048 || (issuer && issuer !== 'https://discord.com')) return json({ error: 'invalid_request' }, 400);
@@ -118,7 +115,7 @@ async function callback(request, env, url) {
       redirect_uri: env.PUBLIC_ORIGIN + '/auth/discord/callback' }),
     signal: AbortSignal.timeout(15000),
   });
-  if (!response.ok) return html('<h1>Не вдалося увійти</h1><p>Почніть вхід знову.</p>', 502, clear);
+  if (!response.ok) return page({lang,state:'error',flow:flow.id,status:502,headers:clear});
   const token = await response.json();
   const profile = await fetch('https://discord.com/api/v10/users/@me', {
     headers: { Authorization: 'Bearer ' + token.access_token }, signal: AbortSignal.timeout(15000),
@@ -137,9 +134,9 @@ async function callback(request, env, url) {
       .bind(user.id, JSON.stringify(discordCosmetics(user))),
     env.DB.prepare('UPDATE login_flows SET discord_id = ?, discord_verifier = NULL WHERE id = ?').bind(user.id, flow.id),
   ]);
-  if (flow.challenge) return html('<h1>Discord підключено</h1><p>Можна повернутися до програми Nowcast.</p>', 200, clear);
+  if (flow.challenge) return page({lang,state:'success',headers:clear});
   const session = await redeem(env, flow.id);
-  const result = html('<h1>Ви увійшли в Nowcast</h1><p>Discord-акаунт підключено.</p><a href="/api/me">Мій акаунт</a>', 200);
+  const result = page({lang,state:'webSuccess'});
   result.headers.append('Set-Cookie', cookie('__Host-nowcast-oauth', '', 0));
   result.headers.append('Set-Cookie', cookie('__Host-nowcast-session', session.token, SESSION_SECONDS));
   return result;
@@ -164,7 +161,7 @@ export default {
       if (request.method === 'POST' && origin && origin !== env.PUBLIC_ORIGIN) return json({ error: 'invalid_origin' }, 403);
       if (request.method === 'GET' && url.pathname === '/health') return json({ ok: true, discord_configured: !!env.DISCORD_CLIENT_SECRET });
       if (url.pathname.startsWith('/covers/')) return await covers(request,env,url);
-      if (request.method === 'GET' && url.pathname === '/') return html('<h1>Nowcast Fix</h1><p>Підключіть Discord, щоб увійти до свого акаунта.</p><a href="/auth/discord">Увійти через Discord</a>');
+      if (request.method === 'GET' && url.pathname === '/') return page({lang:language(request,url)});
       if (request.method === 'GET' && url.pathname === '/auth/discord') return await authorize(request, env, url);
       if (request.method === 'GET' && url.pathname === '/auth/discord/callback') return await callback(request, env, url);
       if (request.method === 'POST' && url.pathname === '/desktop/start') {
