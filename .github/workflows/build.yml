@@ -1,0 +1,22 @@
+name: Windows build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build English
+        shell: powershell
+        run: ./build.ps1 -Language en
+      - name: Build Russian
+        shell: powershell
+        run: ./build.ps1 -Language ru
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nowcast-bilingual
+          path: build/Nowcast-*

@@ -1,0 +1,20 @@
+Source: Simple Icons, https://github.com/simple-icons/simple-icons
+License: CC0-1.0 (see LICENSE.md). Brand trademarks remain their owners'.
+SVG paths rendered locally as WPF Geometry; Chrome segments tinted in brand colors.
+soundcloud: https://github.com/simple-icons/simple-icons/blob/develop/icons/soundcloud.svg
+Git blob SHA: d964cc3df29b7a88c2d7c281430d944bf54a1eaf
+
+youtube: https://github.com/simple-icons/simple-icons/blob/develop/icons/youtube.svg
+Git blob SHA: 0492366a2be42c6f0372a64b8c6f4f6b2cb660f7
+
+spotify: https://github.com/simple-icons/simple-icons/blob/develop/icons/spotify.svg
+Git blob SHA: 8d4d095f32a0e17feb002b2680931715239a3229
+
+twitch: https://github.com/simple-icons/simple-icons/blob/develop/icons/twitch.svg
+Git blob SHA: 8aaa4a9ad01706b87b878ba62212a3c033daa887
+
+googlechrome: https://github.com/simple-icons/simple-icons/blob/develop/icons/googlechrome.svg
+Git blob SHA: 919ac2a1a8bff6810de87b97697a78f680cbe6aa
+
+applemusic: https://github.com/simple-icons/simple-icons/blob/develop/icons/applemusic.svg
+Git blob SHA: 186414ba281bfa35438552ec0b8f7f82e67d537f

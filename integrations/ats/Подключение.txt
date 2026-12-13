@@ -1,0 +1,2 @@
+Нужен локальный Funbit Telemetry Server с поддержкой ATS. Проверь /api/ets2/telemetry на 127.0.0.1:25555.
+https://github.com/Funbit/ets2-telemetry-server

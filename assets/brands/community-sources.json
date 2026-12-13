@@ -1,0 +1,14 @@
+[
+  {
+    "name": "discord",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/discord.svg",
+    "sha256": "1d364b72c9eaf1fe37d17ca88cd8fb541308dc0f3b09e2ab3b824f380b3493d5"
+  },
+  {
+    "name": "telegram",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/telegram.svg",
+    "sha256": "147fd8f8923e7e5f463fe98c0eb9913bead6b2ae59935728cda141002ec8a7c9"
+  }
+]

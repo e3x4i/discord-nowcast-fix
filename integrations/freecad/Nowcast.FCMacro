@@ -1,0 +1,18 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtCore
+# NOWCAST_PYTHON_WRITER
+
+def nowcast_tick():
+    doc = App.ActiveDocument
+    if doc:
+        publish('freecad', doc.Label, '{} · {} объектов'.format(Gui.activeWorkbench().name(), len(doc.Objects)))
+
+timer = getattr(Gui, '_nowcast_timer', None)
+if timer:
+    timer.stop()
+timer = QtCore.QTimer(Gui.getMainWindow())
+Gui._nowcast_timer = timer
+timer.timeout.connect(nowcast_tick)
+timer.start(5000)
+nowcast_tick()

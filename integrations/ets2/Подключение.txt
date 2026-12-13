@@ -1,0 +1,2 @@
+При запущенном совместимом Funbit ETS2 Telemetry Server проверь /api/ets2/telemetry на 127.0.0.1:25555. Настрой свой локальный сервер по его документации.
+https://github.com/Funbit/ets2-telemetry-server

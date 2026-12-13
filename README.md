@@ -1,40 +1,48 @@
 # Discord Nowcast Fix
 
-Show the media playing in your apps in your Discord profile. Nowcast reads the system media session for apps such as Spotify, SoundCloud, Telegram, browsers, and local players, then sends a Rich Presence activity to the Discord desktop client.
+[Русский](README.ru.md) · [Download the latest release](https://github.com/e3x4i/discord-nowcast-fix/releases/latest)
 
-## What's new on Windows
+Show what is playing in Windows applications in your Discord activity. A Windows desktop fork of [the original Discord Nowcast by playsin](https://github.com/playsin333/discord-nowcast), maintained by **e3x4i**.
 
-- A graphite desktop interface inspired by e3x4i.cc, with a media editor, Discord preview, and tray controls.
-- Edit the current title, artist, and album. Pick a local cover or paste a direct HTTPS image URL.
-- Save a recurring title trim with **Remember trim**. Nowcast applies it to future titles from the same browser when they match the saved pattern. **Forget rule** removes it.
-- Look up film posters on Wikipedia when a browser reports a title in the Rezka format. A manual cover takes priority.
-- When **Start with Windows** is enabled, Nowcast starts in the tray at sign-in by default. Turn off **Start in the tray when signing in to Windows** in Settings to show the main window at sign-in.
-- Windows updates are manual.
+## Download
 
-Windows 10 or 11 and the Discord desktop client are required. See [Releases](https://github.com/e3x4i/discord-nowcast-fix/releases) for the Windows installer. Close any running copy of Nowcast before installing. The installer runs for the current user and adds a Start menu shortcut.
+Download **Discord-Nowcast-Fix-Setup-2.0.0.exe** from Releases. Choose **English** or **Russian** in the installer: the same language is used in the application. English is the default. Two portable ZIPs are also provided, one for each language. Extract the whole archive before starting `Nowcast.Fix.exe`.
 
-## Linux (beta)
+Requires 64-bit Windows 10/11, .NET Framework 4.8 and the Discord desktop app. Windows media integration depends on the player exposing its current media session. There is no Linux build in this release. The executable is not code signed.
 
-The Linux version shows the same kind of Discord activity, including cover art, playback timing, a source button, and a custom status. It reads playback through MPRIS from Spotify, browsers, Telegram, VLC, and other compatible players. If a browser doesn't provide a site address, the activity may show the browser name.
+## Features
 
-Choose the package for your distribution when Linux assets are available on [Releases](https://github.com/e3x4i/discord-nowcast-fix/releases).
+- Full English and Russian interface resources, including dialogs, tooltips and tray menus. User titles and media metadata keep their original language.
+- Grayscale interface with evenly spaced top tabs, a sliding selection indicator and animated page transitions.
+- Edit the active media title, artist, album and cover while retaining playback timing.
+- Save title cleanup rules, automatically remove common Rezka title clutter, and look up film posters on Wikipedia.
+- Use player covers, custom image files or image URLs. Cover uploads use the fork's own account service; sign in to upload covers.
+- Discord sign-in and profile import through `nowcast.e3x4i.cc`.
+- Search a bundled cosmetics catalog; download selected assets and cache them locally. Preview avatar decorations, profile frames and effects inside Nowcast.
+- Custom statuses, application activity integrations, local statistics and startup settings, including starting in the tray at Windows login.
+- Automatic updates are disabled. Install future releases manually.
 
-- Ubuntu, Debian, Mint, or Pop!_OS can install the matching `.deb` with `sudo apt install ./discord-nowcast_amd64.deb` on amd64.
-- Fedora and openSUSE can install the matching `.rpm` with their package manager.
-- Other distributions can run the executable AppImage or standalone binary. Choose the asset matching your architecture.
+Cosmetics are **local previews**: selecting an item does not purchase, unlock or apply a Discord decoration. Discord OAuth does not expose every profile effect. The public cosmetics catalog is a bundled third-party snapshot, so availability can change. The original marketplace is read-only; publishing to the original author's account service is not supported. Media art and external services depend on network availability and matching data.
 
-You can also build the Linux binary with `cd linux && go build -o discord-nowcast .`.
+## Build
 
-KDE, Cinnamon, XFCE, MATE, and Budgie generally show the tray icon directly. GNOME may require the [AppIndicator extension](https://extensions.gnome.org/extension/615/appindicator-support/). Discord installations from Flatpak and Snap are detected automatically. With Vesktop, enable arRPC.
+On Windows with .NET Framework 4.8:
 
-The tray menu offers status visibility, autostart, settings, logs, and diagnostics. Settings live in `~/.config/discord-nowcast/config.json`. Set `ownPicture` for a custom status image, `fallbackPicture` for tracks without cover art, or `checkUpdates` to `false` to disable Linux release notifications. You can print diagnostics with `discord-nowcast --diagnostics`.
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Language en
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Language ru
+```
 
-## Build the Windows installer
+Outputs are in `build/Nowcast-en` and `build/Nowcast-ru`. Both contain the complete runtime assets and both language resources. `language.txt` selects the default; `--lang=en` or `--lang=ru` overrides it for a launch.
 
-Run `powershell -NoProfile -ExecutionPolicy Bypass -File build-installer.ps1` from the repository root. The script uses the .NET Framework C# compiler and Inno Setup 6. If Inno Setup is installed in a custom location, pass `-Compiler` with the path to `ISCC.exe`.
+Install Inno Setup 6 or newer, then compile `installer.iss` after building English. The installer bundles both languages and writes the user's language choice. `package.ps1` builds both portable archives, the installer and SHA-256 checksums.
 
-## License
+The repository contains production source and required assets. Development previews, beta executables, personal settings, sessions, caches and test output are excluded. Portable settings live in the `data` folder beside the executable; the protected account session lives in the current user's Local AppData. Back up your settings before moving an existing portable installation.
 
-Discord Nowcast Fix is based on the original [discord-nowcast](https://github.com/playsin333/discord-nowcast).
+## Account and cover backend
 
-MIT. See [LICENSE](LICENSE) for the original copyright and license notice.
+`server/accounts` contains the Cloudflare Worker and D1 schema used for login and cover hosting. See [backend setup](server/accounts/README.md) for self-hosting. Discord tokens and client secrets stay on the server; the Windows client stores its own session using Windows DPAPI. No deployment credentials are included.
+
+## Credits and license
+
+Original project: [playsin333/discord-nowcast](https://github.com/playsin333/discord-nowcast). Original copyright and the [MIT license](LICENSE) are retained. Fork changes by e3x4i. Third-party notices are included in `third-party`; cosmetic metadata and media assets retain their respective owners' rights.

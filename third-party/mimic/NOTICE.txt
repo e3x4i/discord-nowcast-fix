@@ -1,0 +1,14 @@
+This module adapts the Windows process mode, catalogue selection, history and Job Object lifecycle from mimic-discord.
+Upstream: https://github.com/Timon2306/mimic-discord
+Copyright (c) 2026 Timon2306. MIT license; see LICENSE in this directory.
+
+Reviewed upstream source blob SHAs:
+src-tauri/src/discord.rs: 2a5564620ba3e85e05a41c55f39e7514b02c931d
+src-tauri/src/spoofer.rs: 181ebe2b39a51d41fb6f4855536774b8e438eff5
+src-tauri/src/history.rs: 5dfb8119d424eeb7662400a54add76355116b7ca
+src-tauri/dummy_src/dummy.rs: 58da57223326e42d687dae616aba3642067e433f
+
+Nowcast adaptation uses C#/.NET Framework and WPF instead of Rust/Tauri.
+Only native Windows process mode is included. RPC fallback, telemetry spoofing and account automation are not included.
+Each generated helper is created suspended, assigned to a kill-on-close Job Object, then resumed. Assignment errors fail closed.
+Local history records completed holding intervals, not confirmed badge awards.

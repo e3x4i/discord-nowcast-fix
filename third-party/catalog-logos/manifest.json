@@ -1,0 +1,947 @@
+[
+  {
+    "id": "fl-studio",
+    "name": "FL Studio",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/fl-studio.png",
+    "sha256": "cc720403c8ab7ef32f8a370a01468ee391fa9d0603061f5596b35789409153cf"
+  },
+  {
+    "id": "ableton-live",
+    "name": "Ableton Live",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/ableton.png",
+    "sha256": "b212763aefa536f647db1134eac515fb4a04390db0a357a12e5f11e7bb188ae7"
+  },
+  {
+    "id": "reaper",
+    "name": "REAPER",
+    "source": "Papirus",
+    "url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/cockos-reaper.svg",
+    "sha256": "f3d31a87ec4e83fbf8abe398b9833069b877a55ca996d3d4fd08d5a92662c27b"
+  },
+  {
+    "id": "bitwig-studio",
+    "name": "Bitwig Studio",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/bitwig-studio.png",
+    "sha256": "36e2669309aeb78ee19507560b212e9cfa0f1a1ae84f52f3b054c83c951f2c1c"
+  },
+  {
+    "id": "cubase",
+    "name": "Cubase",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=steinberg.net",
+    "sha256": "c37a3627ed5615937f482e47be6059ce2baa0f3a73213fc40a5f64d69c45acb2"
+  },
+  {
+    "id": "nuendo",
+    "name": "Nuendo",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=steinberg.net",
+    "sha256": "c37a3627ed5615937f482e47be6059ce2baa0f3a73213fc40a5f64d69c45acb2"
+  },
+  {
+    "id": "studio-one",
+    "name": "Studio One",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=presonus.com",
+    "sha256": "c9746943acb7be6343b9ed0cb3c47eee7ba6f9fb1567a9c6760b0593aeebf374"
+  },
+  {
+    "id": "reason",
+    "name": "Reason",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/reason.svg",
+    "sha256": "6c5237c50c008b7e3a70f81369e98174eaf476a9b73a544769544e2619d2fcda"
+  },
+  {
+    "id": "renoise",
+    "name": "Renoise",
+    "source": "Papirus",
+    "url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/renoise.svg",
+    "sha256": "1098bf2387daa1fc15e16ab22a6e74584f5b4e34f4967e5b801d438cb02b213b"
+  },
+  {
+    "id": "lmms",
+    "name": "LMMS",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/lmms.svg",
+    "sha256": "b8c67707deb0998e4619497d344f248aec48857e369c543fb167bb75900a4cf6"
+  },
+  {
+    "id": "cakewalk-sonar",
+    "name": "Cakewalk Sonar",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=cakewalk.com",
+    "sha256": "1f59fa8eb5e0b1453be4a2526bd1e498935dbd710a059e2361d0a5b381346a3f"
+  },
+  {
+    "id": "cakewalk-next",
+    "name": "Cakewalk Next",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=cakewalk.com",
+    "sha256": "1f59fa8eb5e0b1453be4a2526bd1e498935dbd710a059e2361d0a5b381346a3f"
+  },
+  {
+    "id": "tracktion-waveform",
+    "name": "Tracktion Waveform",
+    "source": "Papirus",
+    "url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/com.tracktion.Waveform.svg",
+    "sha256": "d20158cd359f1474e78c9bea41eaa1e11a07dceffec7b504d16db573dac88793"
+  },
+  {
+    "id": "mixcraft",
+    "name": "Mixcraft",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=acoustica.com",
+    "sha256": "7f61260ed3d143f189dd80739663b18eb0ca6ad61cf24af84b0af0eaca19de9a"
+  },
+  {
+    "id": "pro-tools",
+    "name": "Pro Tools",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/protools.svg",
+    "sha256": "cd517b4f445e63fd5518f99df03198c151af3e490d12a7d65f43e55f51f1d7bc"
+  },
+  {
+    "id": "audacity",
+    "name": "Audacity",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/audacity.png",
+    "sha256": "0dea90206fb424cc3afe8d3235a9b8bd3762b38b4b3a45d285fea679ab7ce0ae"
+  },
+  {
+    "id": "sound-forge",
+    "name": "Sound Forge",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=magix.com",
+    "sha256": "e739676a1ee01f58695d00091b4e2215f08d497a68770b1e46715e8cc721353c"
+  },
+  {
+    "id": "acid-pro",
+    "name": "ACID Pro",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=magix.com",
+    "sha256": "e739676a1ee01f58695d00091b4e2215f08d497a68770b1e46715e8cc721353c"
+  },
+  {
+    "id": "ardour",
+    "name": "Ardour",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/ardour.svg",
+    "sha256": "9b92673b78de58ebee7b1e54f46226c6f775ba371edf03d1014299337efd89ce"
+  },
+  {
+    "id": "fmod-studio",
+    "name": "FMOD Studio",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/fmod.svg",
+    "sha256": "408af7c8417838dfc7c7260181e5b7f34277bc9f365152fb7c7a7c9847669a04"
+  },
+  {
+    "id": "wwise",
+    "name": "Wwise",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/wwise.svg",
+    "sha256": "e49e4ffca29e57173b07e14a73a3928ccf508327375cb955872739a05e3b3cbd"
+  },
+  {
+    "id": "rekordbox",
+    "name": "Rekordbox",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=rekordbox.com",
+    "sha256": "9b026656ec2baf90101383fe547dc429bf103fd3d7e223c913bb143e40929634"
+  },
+  {
+    "id": "serato-dj-pro",
+    "name": "Serato DJ Pro",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=serato.com",
+    "sha256": "bab6508d0b435c106d9843e48c86994db1d71b4e6e09ec4ff0dc8141e4cfe801"
+  },
+  {
+    "id": "traktor-pro",
+    "name": "Traktor Pro",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=native-instruments.com",
+    "sha256": "6d3f84d1e59714507a5c73a799a2352a09f52c1b1ecbc7588c40d700c5d0a92c"
+  },
+  {
+    "id": "blender",
+    "name": "Blender",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/blender.png",
+    "sha256": "aa36548b2c5f1e4306541c0d7a0b87770d905734b03e9b2d34240ccf6314324c"
+  },
+  {
+    "id": "davinci-resolve",
+    "name": "DaVinci Resolve",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/davinciresolve.svg",
+    "sha256": "d8d3583cb0facf6f8d40048f88e0b8c87258dd41119d74811c568b7166b428c4"
+  },
+  {
+    "id": "photoshop",
+    "name": "Photoshop",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/adobephotoshop.svg",
+    "sha256": "1ebbc31861a9729081a7dfa7ad19d4a3ee96cd6460c88a8f87f9bd1ff7d6ac56"
+  },
+  {
+    "id": "premiere-pro",
+    "name": "Premiere Pro",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/adobepremierepro.svg",
+    "sha256": "8db87190b5e191e9b3ccd113f0297609320e664f6118f83d9e5a2e708211854f"
+  },
+  {
+    "id": "after-effects",
+    "name": "After Effects",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/adobeaftereffects.svg",
+    "sha256": "b69c55d0de0d574cbbef359c832af6f8aeed26fda2db7ec392551d73d7717797"
+  },
+  {
+    "id": "illustrator",
+    "name": "Illustrator",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/adobeillustrator.svg",
+    "sha256": "98109b93cc265e0b278a3bd4e1e323ef5e1e745fdbf55d69dd3e7a8d779d8d24"
+  },
+  {
+    "id": "audition",
+    "name": "Audition",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/adobeaudition.svg",
+    "sha256": "970bda57f753e96a8c9a0bc1a3fc3c9a1e2297b595e6df0b336b1f6742fff01c"
+  },
+  {
+    "id": "adobe-animate",
+    "name": "Adobe Animate",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=adobe.com",
+    "sha256": "8cb3f3867f449ec3db4953820ac9b62a5fc1b412c2859446766b2eb8076c4c8f"
+  },
+  {
+    "id": "indesign",
+    "name": "InDesign",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/adobe-indesign.png",
+    "sha256": "8dab10f6bdea2a3799ea063c7eb8809458ae21102a23473845718881e94ecbc8"
+  },
+  {
+    "id": "incopy",
+    "name": "InCopy",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=adobe.com",
+    "sha256": "8cb3f3867f449ec3db4953820ac9b62a5fc1b412c2859446766b2eb8076c4c8f"
+  },
+  {
+    "id": "dreamweaver",
+    "name": "Dreamweaver",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/adobedreamweaver.svg",
+    "sha256": "c8836ba69c25ab549414b0586e46037e47c8f24f3293d05b87531482170a5346"
+  },
+  {
+    "id": "lightroom-classic",
+    "name": "Lightroom Classic",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/adobelightroomclassic.svg",
+    "sha256": "26c26ed20514f6caa096fb81bcfd8d7566de012b29337cc5d925511778f227cf"
+  },
+  {
+    "id": "adobe-xd",
+    "name": "Adobe XD",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/adobexd.svg",
+    "sha256": "5dc6497a60c70ce9300c96cb7a3bc3ce0f97c00f512d7ff07da71ae05f39b11a"
+  },
+  {
+    "id": "krita",
+    "name": "Krita",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/krita.svg",
+    "sha256": "5d3183eb08f81f6d532fc6d66a1a55afd0987893ce8faa21fb334b44ca0740b8"
+  },
+  {
+    "id": "aseprite",
+    "name": "Aseprite",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/aseprite.svg",
+    "sha256": "279ba7222ac9235c07c0ce5fb3a72b048d816fcbbeddf170bddf14ba132c2d29"
+  },
+  {
+    "id": "cinema-4d",
+    "name": "Cinema 4D",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/cinema4d.svg",
+    "sha256": "5c673221f435db815ee4dd7ffbe055cf2ac6efc98a0cf3dc4fc0da9bd0ed5a48"
+  },
+  {
+    "id": "houdini",
+    "name": "Houdini",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/houdini.svg",
+    "sha256": "8ac3739df47e5efd228e9dc9a3d890728cd67798b52f438120915f3a3525bcf0"
+  },
+  {
+    "id": "freecad",
+    "name": "FreeCAD",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/freecad.png",
+    "sha256": "c5b13a58d13d426ef9272ac6bc2dc84460eea7dfb96a1145da631f1c4f7036c5"
+  },
+  {
+    "id": "figma",
+    "name": "Figma",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/figma.png",
+    "sha256": "bc1282676bd573a5058a774fe560b14be11ebb91802ce1dcb8690d77c93544e4"
+  },
+  {
+    "id": "gimp",
+    "name": "GIMP",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/gimp.png",
+    "sha256": "4b88e5c48f8103dc78f3b280656f07465aad0d8dab073cd51b9ad9854ad730de"
+  },
+  {
+    "id": "inkscape",
+    "name": "Inkscape",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/inkscape.svg",
+    "sha256": "ae5a3034c5f1e146074559623a64d9076daf07d63679d0cde4d3af3e74009457"
+  },
+  {
+    "id": "paint-net",
+    "name": "Paint.NET",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=getpaint.net",
+    "sha256": "ee4877974d967e03743c8ff9c65dd5ae9b736b810dff3879dc0d4d320499d0af"
+  },
+  {
+    "id": "affinity-photo",
+    "name": "Affinity Photo",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/affinityphoto.svg",
+    "sha256": "94b9a7b7a0ea7acc30e85b2d8831cbd140822564372f8cd90d831cf3993388bd"
+  },
+  {
+    "id": "affinity-designer",
+    "name": "Affinity Designer",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/affinitydesigner.svg",
+    "sha256": "4a05a2f291bab4581e64093930f3076d43111de279c88501d94546480242beda"
+  },
+  {
+    "id": "affinity-publisher",
+    "name": "Affinity Publisher",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/affinitypublisher.svg",
+    "sha256": "4c4751940258daa0d42a1f24ede7da686b063258c43451d946a0fc8bc28453b7"
+  },
+  {
+    "id": "obs-studio",
+    "name": "OBS Studio",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/obsstudio.svg",
+    "sha256": "226653ae82cb987c2dad62bf8e5bafc3f11fcb5d301d82030fab35193d1ea981"
+  },
+  {
+    "id": "claude-code",
+    "name": "Claude Code",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/claude-ai.png",
+    "sha256": "c5eb4d90678e81a28ef3d5a434420bbac410f0886947dfb380abf4ca071eceb5"
+  },
+  {
+    "id": "codex",
+    "name": "Codex (Desktop / CLI)",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/openai-light.png",
+    "sha256": "c0c8ff004f879668ef60c97e1953816777cc27c9cefccf4e0a5adb3622d7849f"
+  },
+  {
+    "id": "pi",
+    "name": "Pi CLI",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=pi.dev",
+    "sha256": "35913b7d7747409cce6ae0930c0f8fda805f96f867cf5281eeb99d2a8682869e"
+  },
+  {
+    "id": "opencode",
+    "name": "OpenCode",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/opencode-light.png",
+    "sha256": "4fcf2f69e69982b2f795733535b2357746a58f227679543f342e6eb26f9c9fb4"
+  },
+  {
+    "id": "vs-code",
+    "name": "VS Code",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/vscode.png",
+    "sha256": "005b68e6dc6e7636cc29e98950b617035c44d31dd6492554ee6a8e0eac5e9ca0"
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=cursor.com",
+    "sha256": "9c6f230ccbe3f1fefd87b2e99962536ebeb1a6fac23574440a9b0753cb4330af"
+  },
+  {
+    "id": "vscodium",
+    "name": "VSCodium",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/vscodium.svg",
+    "sha256": "5caa40005c04d1369d85ebe96c1e78097bbf3e8ad1d1e5c1635086a232819b71"
+  },
+  {
+    "id": "intellij-idea",
+    "name": "IntelliJ IDEA",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/intellij.png",
+    "sha256": "f4537df9bee3857e4f56644015b0e362be473b208976fa1462fa1cbd194961a2"
+  },
+  {
+    "id": "pycharm",
+    "name": "PyCharm",
+    "source": "Product brand asset",
+    "url": "https://resources.jetbrains.com/storage/products/company/brand/logos/PyCharm_icon.svg",
+    "sha256": "53eae7683449ae65f91b3735c12a0011415776ecf88f3d518518101c2bb8c0ee"
+  },
+  {
+    "id": "webstorm",
+    "name": "WebStorm",
+    "source": "Product brand asset",
+    "url": "https://resources.jetbrains.com/storage/products/company/brand/logos/WebStorm_icon.svg",
+    "sha256": "193bb6394081cbc084b46d5e9308cc12fbee9bc2a5756ae193b8440f6cf5ce88"
+  },
+  {
+    "id": "rider",
+    "name": "Rider",
+    "source": "Product brand asset",
+    "url": "https://resources.jetbrains.com/storage/products/company/brand/logos/Rider_icon.svg",
+    "sha256": "37fcf7367b98a83d6bc4351bf6fc5fbf079441abb46d953e901cebad61dba5bc"
+  },
+  {
+    "id": "clion",
+    "name": "CLion",
+    "source": "Product brand asset",
+    "url": "https://resources.jetbrains.com/storage/products/company/brand/logos/CLion_icon.svg",
+    "sha256": "02b0342c29f996527c6e7b37a98ad8599e1863e935a421bca144725533547efa"
+  },
+  {
+    "id": "phpstorm",
+    "name": "PhpStorm",
+    "source": "Product brand asset",
+    "url": "https://resources.jetbrains.com/storage/products/company/brand/logos/PhpStorm_icon.svg",
+    "sha256": "65c3a935d25e148edd21f3850080ccb82feef77dff1d349c2690a71fa21c3061"
+  },
+  {
+    "id": "goland",
+    "name": "GoLand",
+    "source": "Product brand asset",
+    "url": "https://resources.jetbrains.com/storage/products/company/brand/logos/GoLand_icon.svg",
+    "sha256": "8fdadff7d1d8909e2c66a93a968f23e3106da6a4c0a691cf0e71d4a28fea1f26"
+  },
+  {
+    "id": "rubymine",
+    "name": "RubyMine",
+    "source": "Product brand asset",
+    "url": "https://resources.jetbrains.com/storage/products/company/brand/logos/RubyMine_icon.svg",
+    "sha256": "364a464f97383c2f02cefd8583f597b78a0cd91174d8eddc4df193f9919b6783"
+  },
+  {
+    "id": "datagrip",
+    "name": "DataGrip",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/datagrip.png",
+    "sha256": "6a24c38492bb372b54f0e36d6a02f604b6c82a78634d9857feb1cc4d03bfedc1"
+  },
+  {
+    "id": "android-studio",
+    "name": "Android Studio",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/androidstudio.svg",
+    "sha256": "2eca9ce733d7498ae66dc98f349595a5beaa447d47fc195a1cf985b658d50270"
+  },
+  {
+    "id": "visual-studio",
+    "name": "Visual Studio",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/visualstudio.svg",
+    "sha256": "64d75a63a476f9334fdbcbd51c6e0a8e4eaa5f4a5f661374cf222c01185f58b9"
+  },
+  {
+    "id": "neovim",
+    "name": "Neovim",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/neovim.png",
+    "sha256": "1435de4c1abae85c9f2e90618a289fb1a2451c208fbbd367f84ebe51a54c1274"
+  },
+  {
+    "id": "notepad",
+    "name": "Notepad++",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/notepadplusplus.svg",
+    "sha256": "0e605ed3e2f41c1992f290ebd4903e69cdf1dd69e178ba72ec23ecfb492570c5"
+  },
+  {
+    "id": "sublime-text",
+    "name": "Sublime Text",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/sublimetext.svg",
+    "sha256": "bb5f93f66a4a527f8f3846bc901f4c1449ff7a0bfcfe7f3ffb01ef472bce408b"
+  },
+  {
+    "id": "eclipse",
+    "name": "Eclipse",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/eclipse.png",
+    "sha256": "5c321eae327ca2f56aa228ef7a3530e1109bf40447673d378eda376fed7524e5"
+  },
+  {
+    "id": "unity-editor",
+    "name": "Unity Editor",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/unity-dark.png",
+    "sha256": "b33492301591f019f356232f6f534ae57c949a4c5965a25ddfabcd51e15d5054"
+  },
+  {
+    "id": "unreal-editor",
+    "name": "Unreal Editor",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/unrealengine.svg",
+    "sha256": "5b5667b9f7afc00fcde6894d17c3d501e6e0ac730fb47b742697601fe5ec6ed2"
+  },
+  {
+    "id": "godot",
+    "name": "Godot",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/godot.png",
+    "sha256": "3783c6851757cf950700c23f9bd8d0852e0bef8408003412cea412144acfcdf3"
+  },
+  {
+    "id": "roblox-studio",
+    "name": "Roblox Studio",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/robloxstudio.svg",
+    "sha256": "df8c634437030f3b2acb0f14ba5b9a7349c8c0e84b159c7ec153e05de01e68b2"
+  },
+  {
+    "id": "gamemaker",
+    "name": "GameMaker",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/gamemaker.svg",
+    "sha256": "a4f52cd912ad33a2682419d255ad7ab17c2ca1e235a5fac4580340ca8e665cfa"
+  },
+  {
+    "id": "word",
+    "name": "Word",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/microsoft-word.png",
+    "sha256": "5d61c74ac88e39f3277ffc0433643d3563396660bd1d1ff054d2daa0a4041ee1"
+  },
+  {
+    "id": "excel",
+    "name": "Excel",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/microsoft-excel.png",
+    "sha256": "097fd2de01e76b1500bd0524d585422c4377112c50a57b1fb34df8f59a90f91b"
+  },
+  {
+    "id": "powerpoint",
+    "name": "PowerPoint",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/microsoft-powerpoint.png",
+    "sha256": "212869bc1bde13a4223c5ce4f1f78371018694f3546ae457a7d85b53ad2a8616"
+  },
+  {
+    "id": "outlook",
+    "name": "Outlook",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/microsoft-outlook.png",
+    "sha256": "de69c28c9d5a1a4f4171a3e69e1039d0ea22e6207f5e58213917a1ce1b11cffb"
+  },
+  {
+    "id": "obsidian",
+    "name": "Obsidian",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/obsidian.png",
+    "sha256": "4f2401c6c6d80740093d6950efa1fc7023e6c730bf51a0c8d547d4d5d6c21e6a"
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/notion-light.png",
+    "sha256": "d2c4904d7543afe51da92af3ca37f5297f07b946852a95f2726747ee7948de11"
+  },
+  {
+    "id": "windows-terminal",
+    "name": "Windows Terminal",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/windowsterminal.svg",
+    "sha256": "a5b7f0e83d3a6a5a2e774d53833d0f16f1e696bb24e0675a180b5fea8c651b46"
+  },
+  {
+    "id": "wave-terminal",
+    "name": "Wave Terminal",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=waveterm.dev",
+    "sha256": "b7c35ebd8809bf2d2516f0a842f2d01ca058827e8dd8b11bde1714a1d9500dd6"
+  },
+  {
+    "id": "docker-desktop",
+    "name": "Docker Desktop",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/docker.png",
+    "sha256": "74fd7d6bce64c8ab7eeb9930d12f12199646488b18ca59f102967511e3d6423c"
+  },
+  {
+    "id": "github-desktop",
+    "name": "GitHub Desktop",
+    "source": "Papirus",
+    "url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/github-desktop.svg",
+    "sha256": "73ec7e143097c43993b260287ab437839b64df7e966762cfd16da1831ba92479"
+  },
+  {
+    "id": "vmware-workstation",
+    "name": "VMware Workstation",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/vmware-workstation.png",
+    "sha256": "842e53faf45aed72e3036bcbe26589dcf19644b08fedf3531a982743653b2bfa"
+  },
+  {
+    "id": "onecommander",
+    "name": "OneCommander",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=onecommander.com",
+    "sha256": "53a6bb1ab6e34ded9938e1eeee2a580109b449b23cf84e4181bea6c8e4c2404d"
+  },
+  {
+    "id": "remote-desktop-manager",
+    "name": "Remote Desktop Manager",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=devolutions.net",
+    "sha256": "f0e6022f88c6d28238c6ba0cf2ce1ed3147b6538cad62f0338186b81be592a98"
+  },
+  {
+    "id": "tabularis",
+    "name": "Tabularis",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=tabularis.dev",
+    "sha256": "2ae66d6ba23d288b64aef0602f250c91911fa71368c4a72bf3104213384bf2de"
+  },
+  {
+    "id": "dota-2",
+    "name": "Dota 2",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/dota-2-icon.png",
+    "sha256": "3b573eb9c36a2eeb61f22843fd11ad65ab9b7f8efd7c38dfba5a9713f06b1b5d"
+  },
+  {
+    "id": "counter-strike-2",
+    "name": "Counter-Strike 2",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/counter-strike-2.png",
+    "sha256": "e9824c4bea28e748edb836c196ed7ca0631391527a5cb49c2626e26053c7e455"
+  },
+  {
+    "id": "gitkraken",
+    "name": "GitKraken",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/gitkraken.svg",
+    "sha256": "1bf3a8bee34f3d6dc95beaf263cb268d0a76e81f1920472b1b6cd3c651fb1643"
+  },
+  {
+    "id": "sublime-merge",
+    "name": "Sublime Merge",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/sublime-merge.png",
+    "sha256": "8aa49ae9c693aeb36bcec6f7a5ed1663a953ac0ca1d8f75ffe113f3ad0f3f6b7"
+  },
+  {
+    "id": "dbeaver",
+    "name": "DBeaver",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/dbeaver.svg",
+    "sha256": "8f688170c24137181506a891c51f19ad32f7eaa62412ef525ff89d248de55c70"
+  },
+  {
+    "id": "postman",
+    "name": "Postman",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/postman.svg",
+    "sha256": "1b1bc21b40bcc5250b7c0149c085922cd76f2bce1cfb186b88576dca6beeef42"
+  },
+  {
+    "id": "insomnia",
+    "name": "Insomnia",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/insomnia.svg",
+    "sha256": "d2d5def399e024a2317706e43cad25047701a00d6919fda7c5d8824d5e2f55e9"
+  },
+  {
+    "id": "bruno",
+    "name": "Bruno",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/bruno.png",
+    "sha256": "a5b5159a8d67d648ee25c933fad3d9cca4a00d7415d4a99569737b067d8e3376"
+  },
+  {
+    "id": "rstudio",
+    "name": "RStudio",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/rstudio.png",
+    "sha256": "548a12561c8cf8aa2195d9c23c8d98c2489695a2bc31e124036accc5aff4f514"
+  },
+  {
+    "id": "spyder",
+    "name": "Spyder",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=spyder-ide.org",
+    "sha256": "7744920c85ca9dfa5679820ccd1f26d27ccb2d531427a98e5412a1ae50170605"
+  },
+  {
+    "id": "arduino-ide",
+    "name": "Arduino IDE",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/arduino.svg",
+    "sha256": "7cc5bc5ab3532626fa021a017e8c296f492cd479e09b7babac158ea5897e44f0"
+  },
+  {
+    "id": "qt-creator",
+    "name": "Qt Creator",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/qt.svg",
+    "sha256": "f4921d57e41aecc6de945e287930db6991bc4a491e06979b437ea2efa9fc0558"
+  },
+  {
+    "id": "netbeans",
+    "name": "Apache NetBeans",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/apachenetbeanside.svg",
+    "sha256": "358141eed0eec264fe4e5f0348c77a48fbc751a5618a5e74ce0c9a23cd1c674c"
+  },
+  {
+    "id": "processing",
+    "name": "Processing",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=processing.org",
+    "sha256": "ed6d13629add1ba99c27da0e93ce390b3c2b767e030f831e0ae2224ac83b9bcc"
+  },
+  {
+    "id": "handbrake",
+    "name": "HandBrake",
+    "source": "dashboard-icons",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/handbrake.png",
+    "sha256": "846586cce587aa644374e6952d309abca415f0f9f5d6aaecd50181b5b7f211c1"
+  },
+  {
+    "id": "vlc",
+    "name": "VLC",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=videolan.org",
+    "sha256": "d48851609c5e8fb503f92e39e60b7682fc360b5640caced9414aa2f748d5becb"
+  },
+  {
+    "id": "mpv",
+    "name": "mpv",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/mpv.svg",
+    "sha256": "ff0cbb01658902dcc137ec6f6ecdf3fa377d630c4ce6fada46f34ee38d81f71f"
+  },
+  {
+    "id": "shotcut",
+    "name": "Shotcut",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/shotcut.svg",
+    "sha256": "026b1d3d5a89190786654d71e817838c30ca434cdff774be5c29a051e27d12a5"
+  },
+  {
+    "id": "kdenlive",
+    "name": "Kdenlive",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/kdenlive.svg",
+    "sha256": "49147d05bb91a7f61106577e9d7e5a3694684942638409c636207da12fe9ad6d"
+  },
+  {
+    "id": "openshot",
+    "name": "OpenShot",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=openshot.org",
+    "sha256": "f95a41c53440e7bd145e75aabe6bb68892ab141e1eb6322c4483760a270af764"
+  },
+  {
+    "id": "darktable",
+    "name": "darktable",
+    "source": "Papirus",
+    "url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/darktable.svg",
+    "sha256": "bd7ddb4651db700ea895eeb352ed272faeab84a348fea4dd1cbaf57ee8a1b694"
+  },
+  {
+    "id": "rawtherapee",
+    "name": "RawTherapee",
+    "source": "Papirus",
+    "url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/rawtherapee.svg",
+    "sha256": "e8b54ed2de4120bc739ca0463c6df541160f4a1831db1a05008408828b5b71b3"
+  },
+  {
+    "id": "scribus",
+    "name": "Scribus",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=scribus.net",
+    "sha256": "6b744ea2f50615c8e78ef37efee11dd1a088c1ea3e0f1c1250a070b069287a38"
+  },
+  {
+    "id": "digikam",
+    "name": "digiKam",
+    "source": "Papirus",
+    "url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/digikam.svg",
+    "sha256": "d3041a0c9a93fcd8a68723b2b944a2658d7094c85679b35271d9eeaf514e0038"
+  },
+  {
+    "id": "typora",
+    "name": "Typora",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=typora.io",
+    "sha256": "d8b864ff97a3447250e2393e9b06e0e8a1701fc0264859dfd2c3e2a8b1497de9"
+  },
+  {
+    "id": "logseq",
+    "name": "Logseq",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/logseq.svg",
+    "sha256": "a7a229b573ef768d3f4148a74bc2e27a2ca7c96c73b0f7991a55f98f99c7231e"
+  },
+  {
+    "id": "zettlr",
+    "name": "Zettlr",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/zettlr.svg",
+    "sha256": "28e8d0fc09944244cd907ae487ee1c0aeb9e4ce85170cdaf75663b6bdfc3c0a4"
+  },
+  {
+    "id": "mark-text",
+    "name": "Mark Text",
+    "source": "Papirus",
+    "url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/marktext.svg",
+    "sha256": "275a9952b445c049d9623a0d8735afbd0bc06cf3bf40f7c3b29d623539e3cda2"
+  },
+  {
+    "id": "zotero",
+    "name": "Zotero",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/zotero.svg",
+    "sha256": "c4ff24acfe5d84914c1ae884377c2b993ce9198928bba73ea1281b040dffa595"
+  },
+  {
+    "id": "calibre",
+    "name": "Calibre",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=calibre-ebook.com",
+    "sha256": "939fe707172407e12a13a9f603bb67640b68f638b91c6438b6682fd2db087f5e"
+  },
+  {
+    "id": "thunderbird",
+    "name": "Thunderbird",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/thunderbird.svg",
+    "sha256": "787454d564b87636bc9fe5258674f3f104a34fc44570df61337f63a3fd43453a"
+  },
+  {
+    "id": "libreoffice",
+    "name": "LibreOffice",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/libreoffice.svg",
+    "sha256": "1e2104355363485af4bd2d7c1c0baef81cdfd19acf0b3e477bb15729073fd9ec"
+  },
+  {
+    "id": "onlyoffice",
+    "name": "ONLYOFFICE",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/onlyoffice.svg",
+    "sha256": "7f6226fa6c0f878d81e7f3bc0ca8743f214b88057a75a6963387ab13033eb963"
+  },
+  {
+    "id": "sumatra-pdf",
+    "name": "SumatraPDF",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=sumatrapdfreader.org",
+    "sha256": "e68c813d6065617040c27dcfd17ad11ea330f968b1dc8f634bef64739c817be4"
+  },
+  {
+    "id": "filezilla",
+    "name": "FileZilla",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/filezilla.svg",
+    "sha256": "7dd07f425d1f1318d337ea1630c5cbc23dadf406ba2d471a5c066411315328e1"
+  },
+  {
+    "id": "winscp",
+    "name": "WinSCP",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=winscp.net",
+    "sha256": "70ae1317f08fe6b7bb8447d33a4cf0e5332cfe19ec1042cda24069dd491b2447"
+  },
+  {
+    "id": "putty",
+    "name": "PuTTY",
+    "source": "Papirus",
+    "url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/putty.svg",
+    "sha256": "ccd55d475c23c121fb36327e472e7aa11fba21db7008c2940b0c98b4cb6392c2"
+  },
+  {
+    "id": "virtualbox",
+    "name": "VirtualBox",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/virtualbox.svg",
+    "sha256": "6618abce1721d10b8877fbffab3215bab53b113554ede9aec03725108c0aaaa0"
+  },
+  {
+    "id": "wireshark",
+    "name": "Wireshark",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/wireshark.svg",
+    "sha256": "1d46bd80535e5c3efb482624c4025ad06a38ddfecef87acc83604917bde514d1"
+  },
+  {
+    "id": "7zip",
+    "name": "7-Zip",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/7zip.svg",
+    "sha256": "7f90d348caccd01aa2506f9ede8d22ac5673c2ca7550e6177719e49cf1b162d7"
+  },
+  {
+    "id": "keepassxc",
+    "name": "KeePassXC",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/keepassxc.svg",
+    "sha256": "08d77bd5bf41fe0248abb1bd7bc348dccdc7873b3340c7719b1158b983463fdd"
+  },
+  {
+    "id": "qbittorrent",
+    "name": "qBittorrent",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/qbittorrent.svg",
+    "sha256": "6e3db707859f93033ea46bee186181e80be16f04f3f5823f990b5c9585454062"
+  },
+  {
+    "id": "everything",
+    "name": "Everything",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=voidtools.com",
+    "sha256": "5491dab5202ae9f737d3f7b5abddec5619f48550d5260ff056897dce31a506c4"
+  },
+  {
+    "id": "powertoys",
+    "name": "PowerToys",
+    "source": "Product/vendor favicon",
+    "url": "https://www.google.com/s2/favicons?sz=128&domain=learn.microsoft.com",
+    "sha256": "7f7789d558482178d61ab3efaa0676ab39bcb5388c632de5e0a2fbad26d2a2be"
+  }
+]

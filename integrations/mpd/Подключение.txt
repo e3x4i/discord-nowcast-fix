@@ -1,0 +1,2 @@
+MPD → локальный TCP 127.0.0.1:6600 с правом read. Команды status и currentsong. Включи Music Player Daemon в каталоге Nowcast и выбери автовыбор.
+https://mpd.readthedocs.io/en/stable/protocol.html

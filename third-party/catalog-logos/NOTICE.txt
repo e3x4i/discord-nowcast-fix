@@ -1,0 +1,12 @@
+Catalog artwork: 135 PNG assets.
+
+Sources:
+- homarr-labs/dashboard-icons: Apache-2.0 (license included).
+- simple-icons/simple-icons 11.15.0: CC0 (../simple-icons/LICENSE.md).
+- PapirusDevelopmentTeam/papirus-icon-theme: GPL-3.0 (license and corresponding SVG sources included).
+- Adobe and JetBrains: product brand assets from manufacturer websites; original trademarks remain with owners.
+- Product/vendor favicons: cached publicly served website icons; source URLs recorded per asset.
+
+Processing: rasterization, padding, aspect-ratio-preserving scaling, and light tint for dark monochrome marks. Build script: qa/fetch-catalog-icons.py.
+
+Dota hero names: odota/dotaconstants, MIT (license included). No third-party RPC implementation copied.

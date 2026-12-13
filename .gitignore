@@ -1,14 +1,12 @@
-discord-nowcast.exe
-CLAUDE.local.md
-dist/
-__pycache__/
-*.pyc
-server/vps/*.db*
-server/vps/*.env
-server/vps/*access.txt
-
-# Internal assistant notes and production operations live in discord-nowcast-dev.
-.claude/
-server/vps/provision.sh
-server/vps/verify_https.py
-server/vps/verify_cloudflare.py
+/build/
+/dist/
+/data/
+**/.wrangler/
+**/node_modules/
+**/.env
+**/.env.*
+**/.dev.vars
+*.log
+*.bin
+*.user
+*.pdb

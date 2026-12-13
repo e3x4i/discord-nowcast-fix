@@ -1,0 +1,8 @@
+[general]
+name=Nowcast
+description=Local project activity
+version=1.0
+qgisMinimumVersion=3.0
+author=Nowcast
+email=
+about=Share the current project name and layer count locally.

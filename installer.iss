@@ -1,69 +1,57 @@
-#ifndef AppVersion
-  #error AppVersion must be set by build-installer.ps1
-#endif
-
+#define AppVersion "2.0.0"
 [Setup]
 AppId={{8816365F-7C0D-4ABE-94EA-A35981E06CEF}
 AppName=Discord Nowcast Fix
 AppVersion={#AppVersion}
 AppPublisher=e3x4i
-AppMutex=Local\discord-nowcast
+AppPublisherURL=https://github.com/e3x4i/discord-nowcast-fix
+AppSupportURL=https://github.com/e3x4i/discord-nowcast-fix/issues
 DefaultDirName={localappdata}\Programs\Discord Nowcast Fix
 DefaultGroupName=Discord Nowcast Fix
-DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=dist
-OutputBaseFilename=discord-nowcast-setup
-SetupIconFile=assets\icon.ico
-UninstallDisplayIcon={app}\discord-nowcast.exe
-WizardStyle=modern
+OutputBaseFilename=Discord-Nowcast-Fix-Setup-{#AppVersion}
+SetupIconFile=src\app.ico
+UninstallDisplayIcon={app}\Nowcast.Fix.exe
 Compression=lzma2
 SolidCompression=yes
-
-[Files]
-Source: "discord-nowcast.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "LICENSE"; DestDir: "{app}"; Flags: ignoreversion
-
+WizardStyle=modern
+ShowLanguageDialog=yes
+LanguageDetectionMethod=none
+UsePreviousLanguage=no
+AppMutex=Local\nowcast-fix-native
+CloseApplications=yes
+RestartApplications=no
+LicenseFile=LICENSE
+DisableProgramGroupPage=yes
+ArchitecturesAllowed=x64compatible
+[Languages]
+Name: "english"; MessagesFile: "compiler:Default.isl"
+Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
 [Tasks]
-Name: desktopicon; Description: "Create a desktop shortcut"; Flags: unchecked
-
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
+[Files]
+Source: "build\Nowcast-en\*"; DestDir: "{app}"; Excludes: "language.txt,data\*"; Flags: ignoreversion recursesubdirs createallsubdirs
 [Icons]
-Name: "{autoprograms}\Discord Nowcast Fix"; Filename: "{app}\discord-nowcast.exe"
-Name: "{autodesktop}\Discord Nowcast Fix"; Filename: "{app}\discord-nowcast.exe"; Tasks: desktopicon
-
+Name: "{autoprograms}\Discord Nowcast Fix"; Filename: "{app}\Nowcast.Fix.exe"; WorkingDir: "{app}"
+Name: "{autodesktop}\Discord Nowcast Fix"; Filename: "{app}\Nowcast.Fix.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 [Run]
-Filename: "{app}\discord-nowcast.exe"; Description: "Launch Discord Nowcast Fix"; Flags: postinstall nowait skipifsilent unchecked
-
+Filename: "{app}\Nowcast.Fix.exe"; Description: "{cm:LaunchProgram,Discord Nowcast Fix}"; Flags: nowait postinstall skipifsilent
+[Registry]
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "NowcastFixNative"; ValueData: """{app}\Nowcast.Fix.exe"" --tray"; Check: ExistingStartup; Flags: uninsdeletevalue
 [Code]
-const
-  StartupKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
-  StartupName = 'discord-nowcast';
-  StartupArgument = ' --windows-startup';
-
-function InstalledCommand(): String;
+function ExistingStartup: Boolean;
 begin
-  Result := '"' + ExpandConstant('{app}\discord-nowcast.exe') + '"';
+  Result := RegValueExists(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'NowcastFixNative');
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
-var
-  Command: String;
+var Code: String;
 begin
-  if CurStep <> ssPostInstall then
-    Exit;
-  if RegQueryStringValue(HKCU, StartupKey, StartupName, Command) then
-    if CompareText(Command, InstalledCommand()) = 0 then
-      RegWriteStringValue(HKCU, StartupKey, StartupName, InstalledCommand() + StartupArgument);
-end;
-
-procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
-var
-  Command: String;
-begin
-  if CurUninstallStep <> usPostUninstall then
-    Exit;
-  if RegQueryStringValue(HKCU, StartupKey, StartupName, Command) then
-    if (CompareText(Command, InstalledCommand()) = 0) or
-       (CompareText(Command, InstalledCommand() + StartupArgument) = 0) then
-      RegDeleteValue(HKCU, StartupKey, StartupName);
+  if CurStep = ssPostInstall then begin
+    Code := 'en';
+    if ActiveLanguage = 'russian' then Code := 'ru';
+    if not SaveStringToFile(ExpandConstant('{app}\language.txt'), Code, False) then
+      RaiseException('Could not save application language.');
+  end;
 end;

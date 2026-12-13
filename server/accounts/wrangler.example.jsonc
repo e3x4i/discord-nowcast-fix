@@ -1,0 +1,13 @@
+{
+  "name": "nowcast-accounts",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": false,
+  "routes": [{ "pattern": "nowcast.example.com", "custom_domain": true }],
+  "vars": {
+    "PUBLIC_ORIGIN": "https://nowcast.example.com",
+    "DISCORD_CLIENT_ID": "YOUR_DISCORD_CLIENT_ID"
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "nowcast-accounts", "database_id": "YOUR_D1_DATABASE_ID" }],
+  "triggers": { "crons": ["17 * * * *"] }
+}
