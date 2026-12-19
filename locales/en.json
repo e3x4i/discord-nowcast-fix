@@ -361,7 +361,7 @@
   "Выйти из аккаунта": "Sign out",
   "Аккаунт Nowcast · открыть меню": "Nowcast account · open menu",
   "Поддержка и новости": "Support and news",
-  "Nowcast 2.0 · сборка 3.4.2.20": "Nowcast Fix 2.0.0",
+  "Nowcast 2.0 · сборка 3.4.2.20": "Nowcast Fix 2.0.1 [TEST]",
   "Гость": "Guest",
   "Аккаунт Nowcast": "Nowcast account",
   "Nowcast 2.0 для Windows": "Nowcast Fix for Windows",
@@ -953,5 +953,11 @@
   "Запускать вместе с Windows?": "Start with Windows?",
   "При входе в Windows Nowcast запустится в трее, без открытия окна. Автозапуск можно изменить в настройках.": "Nowcast will start in the tray when you sign in to Windows, without opening its window. You can change this in Settings.",
   "Нет": "No",
-  "Да, запускать": "Yes, start with Windows"
+  "Да, запускать": "Yes, start with Windows",
+  "Источник для Discord": "Source for Discord",
+  "Автоматический выбор": "Automatic selection",
+  "Выбранный источник закрепляется сразу и сохраняется после перезапуска. Если он недоступен, Nowcast ждёт его и не переключается на другие приложения.": "The selected source is pinned immediately and saved across restarts. When unavailable, Nowcast waits for it instead of switching to other applications.",
+  "Приоритет видео и музыки": "Prefer playing video and music",
+  "Воспроизводимое медиа важнее автоматических статусов приложений, включая Claude Code.": "Playing media takes priority over automatic application activities, including Claude Code.",
+  "Nowcast 2.0": "Nowcast Fix 2.0.1 [TEST]"
 }

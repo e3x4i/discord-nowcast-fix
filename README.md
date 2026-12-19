@@ -2,6 +2,8 @@
 
 [Русский](README.ru.md) · [Download the latest release](https://github.com/e3x4i/discord-nowcast-fix/releases/latest)
 
+**2.0.1 [TEST]** is available as a [prerelease](https://github.com/e3x4i/discord-nowcast-fix/releases/tag/v2.0.1). Playing media now takes priority over automatic application activities by default. In Activity → Configure music → Sources, choose a source to pin it immediately; the choice survives restarts. A missing pinned source is awaited rather than replaced. Return to Automatic selection to unpin it. The media-priority switch is under Behavior; apply music settings after changing it. Explicit custom statuses keep their priority. Version 2.0.0 remains the stable release while this version is tested.
+
 Show what is playing in Windows applications in your Discord activity. A Windows desktop fork of [the original Discord Nowcast by playsin](https://github.com/playsin333/discord-nowcast), maintained by **e3x4i**.
 
 ## Download

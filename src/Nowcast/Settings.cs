@@ -37,6 +37,10 @@ namespace Nowcast
 
 		public bool ShowPaused;
 
+		public bool PreferPlayingMedia = true;
+
+		public string PinnedMusicSource;
+
 		public bool StartInTray = true;
 
 		public string CoverSource = "player";
@@ -193,9 +197,11 @@ namespace Nowcast
 				list.Add(javaScriptSerializer.Serialize(name.Key) + ": " + javaScriptSerializer.Serialize(name.Value));
 			}
 			string text = "  " + javaScriptSerializer.Serialize("sourceActivityNames") + ": " + javaScriptSerializer.Serialize(SourceActivityNames);
-			string[] value = new string[32]
+			string[] value = new string[34]
 			{
 				text,
+				"  \"preferPlayingMedia\": " + javaScriptSerializer.Serialize(PreferPlayingMedia),
+				"  \"pinnedMusicSource\": " + javaScriptSerializer.Serialize(PinnedMusicSource),
 				"  \"clientId\": " + javaScriptSerializer.Serialize(ClientId),
 				"  \"activityName\": " + javaScriptSerializer.Serialize(ActivityName),
 				"  \"invisibleActivityName\": " + javaScriptSerializer.Serialize(InvisibleActivityName),
@@ -327,6 +333,9 @@ namespace Nowcast
 			}
 			InList = Get<string>(values, "inList") ?? InList;
 			ShowPaused = Get(values, "showPaused", ShowPaused);
+			PreferPlayingMedia = Get(values, "preferPlayingMedia", true);
+			PinnedMusicSource = Get<string>(values, "pinnedMusicSource");
+			if (string.IsNullOrWhiteSpace(PinnedMusicSource)) PinnedMusicSource = null;
 			StartInTray = Get(values, "startInTray", StartInTray);
 			string text2 = Get<string>(values, "coverSource");
 			switch (text2)

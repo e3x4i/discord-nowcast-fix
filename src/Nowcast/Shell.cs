@@ -1023,7 +1023,7 @@ UiLanguage.Observe(this);
 			{
 				Resources = (ResourceDictionary)XamlReader.Load((Stream)stream);
 			}
-			Title = "Nowcast 2.0 · e3x4i Fix";
+			Title = "Nowcast Fix 2.0.1 [TEST]";
 			Width = 1280.0;
 			Height = 880.0;
 			MinWidth = 820.0;
@@ -2202,6 +2202,7 @@ UiLanguage.Observe(this);
 				settings2.InvisibleActivityName = settings.InvisibleActivityName;
 				settings2.InList = settings.InList;
 				settings2.ShowPaused = settings.ShowPaused;
+				settings2.PreferPlayingMedia = settings.PreferPlayingMedia;
 				settings2.Lyrics = settings.Lyrics;
 				settings2.CoverSource = settings.CoverSource;
 				settings2.CoverSearch = settings.CoverSearch;
@@ -2812,6 +2813,17 @@ UiLanguage.Observe(this);
 		{
 			sourceRows.Children.Clear();
 			List<Track> list = Engine.Sessions ?? new List<Track>();
+			string pinned = Engine.PinnedMusicSource;
+			Settings savedSources = Settings.Load();
+			var names = list.Where(t => !savedSources.Hides(t.App, t.Source.Name)).Select(t => t.Source.Name)
+				.Concat(pinned == null ? new string[0] : new string[] {pinned}).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(n => n).ToArray();
+			Choice(sourceRows, "pinnedSource", "Источник для Discord", new string[] {"Автоматический выбор"}.Concat(names).ToArray(),
+				new string[] {""}.Concat(names).ToArray(), pinned ?? "", value =>
+				{
+					Engine.PinMusicSource(value);
+					UpdateDashboardSources();
+				});
+			sourceRows.Children.Add(TextLine("Выбранный источник закрепляется сразу и сохраняется после перезапуска. Если он недоступен, Nowcast ждёт его и не переключается на другие приложения.", 12.0, true));
 			List<SourceChoice> list2 = drafts.Music.SourceChoices(list);
 			sourceListKey = string.Join("|", from t in list
 				select t.App + ":" + t.Source.Name into x
@@ -4697,6 +4709,7 @@ UiLanguage.Observe(this);
 			dashboardAutoSource = DashboardAction("Автовыбор источника", () =>
 			{
 				Engine.PinMusicSource(null);
+				RefreshSources();
 				UpdateDashboardSources();
 			});
 			dashboardAutoSource.Visibility = Visibility.Collapsed;
@@ -4996,6 +5009,7 @@ UiLanguage.Observe(this);
 				return;
 			}
 			Engine.PinMusicSource(track.Source.Name);
+			RefreshSources();
 			Notify("Выбран источник: " + track.Source.Name + ".");
 			UpdateDashboardSources();
 		}
@@ -5152,6 +5166,10 @@ UiLanguage.Observe(this);
 				drafts.Music.InList = v;
 			});
 			MusicHeading("Поведение");
+			MusicSwitch("preferPlayingMedia", "Приоритет видео и музыки", "Воспроизводимое медиа важнее автоматических статусов приложений, включая Claude Code.", drafts.Music.PreferPlayingMedia, value =>
+			{
+				drafts.Music.PreferPlayingMedia = value;
+			});
 			MusicSwitch("paused", "Показывать на паузе", "Оставлять активность, когда музыка остановлена", drafts.Music.ShowPaused, (bool v) =>
 			{
 				drafts.Music.ShowPaused = v;

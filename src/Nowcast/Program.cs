@@ -12,7 +12,7 @@ namespace Nowcast
 {
 	internal static class Program
 	{
-		public const string Version = "2.0.0";
+		public const string Version = "2.0.1";
 
 		public const string Repo = "e3x4i/discord-nowcast-fix";
 

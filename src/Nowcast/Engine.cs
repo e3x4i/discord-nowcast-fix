@@ -89,6 +89,7 @@ namespace Nowcast
 		private string ownPicture;
 
 		private volatile string pinnedMusicSource;
+		private string selectedMusicKey, selectedMusicApp, selectedMusicSource;
 
 		private volatile MusicClock musicClock;
 
@@ -265,8 +266,12 @@ namespace Nowcast
 
 		internal void PinMusicSource(string source)
 		{
+			source = string.IsNullOrWhiteSpace(source) ? null : source;
+			Settings saved = Settings.Load();
+			saved.PinnedMusicSource = source;
+			saved.Save();
 			pinnedMusicSource = source;
-			wake.Set();
+			Reload();
 		}
 
 		internal double MusicPosition(Track track)
@@ -291,6 +296,7 @@ namespace Nowcast
 		public Engine()
 		{
 			settings = (persisted = Settings.Load());
+			pinnedMusicSource = persisted.PinnedMusicSource;
 			Status = Text.Starting;
 			Sessions = new List<Track>();
 			watcher = new FileSystemWatcher(Log.Folder, "config.json");
@@ -391,6 +397,7 @@ namespace Nowcast
 			{
 				reload = false;
 				this.settings = (persisted = Settings.Load());
+				pinnedMusicSource = persisted.PinnedMusicSource;
 				automation.Invalidate();
 				sentKey = null;
 				Log.Write("Settings reloaded");
@@ -403,15 +410,6 @@ namespace Nowcast
 			}
 			this.settings = ((trial == null) ? persisted : trial.Settings);
 			ownPicture = ((trial == null) ? Settings.OwnPicturePath : trial.Picture);
-			if (trial == null && !this.settings.ShowsOwn && !flag)
-			{
-				Settings settings = automation.Resolve(this.settings);
-				if (settings != this.settings)
-				{
-					this.settings = settings;
-					ownPicture = automation.Picture;
-				}
-			}
 			if (trial != previousTrial)
 			{
 				sentKey = null;
@@ -444,6 +442,18 @@ namespace Nowcast
 				}
 			}
 			MusicTrack = Pick(sessions, true);
+			selectedMusicKey = MusicTrack == null ? null : MusicTrack.Key;
+			selectedMusicApp = MusicTrack == null ? null : MusicTrack.App;
+			selectedMusicSource = MusicTrack == null ? null : MusicTrack.Source.Name;
+			if (SourceSelection.UseApplications(this.settings, pinnedMusicSource, MusicTrack, trial != null, flag))
+			{
+				Settings automatic = automation.Resolve(this.settings);
+				if (automatic != this.settings)
+				{
+					this.settings = automatic;
+					ownPicture = automation.Picture;
+				}
+			}
 			if (MusicTrack != null)
 			{
 				long? start = StartFor(MusicTrack);
@@ -760,23 +770,7 @@ namespace Nowcast
 
 		private Track Pick(List<Track> sessions, bool includePaused = false)
 		{
-			string pinned = pinnedMusicSource;
-			List<Track> list = sessions.Where((Track t) => !IsHidden(t) && (pinned == null || string.Equals(t.Source.Name, pinned, StringComparison.OrdinalIgnoreCase))).ToList();
-			List<Track> list2 = list.Where((Track t) => t.IsPlaying).ToList();
-			if (list2.Count == 0 && (settings.ShowPaused | includePaused))
-			{
-				list2 = list;
-			}
-			if (list2.Count == 0)
-			{
-				return null;
-			}
-			List<Track> list3 = list2.Where((Track t) => t.Duration > 0.0).ToList();
-			if (list3.Count > 0)
-			{
-				list2 = list3;
-			}
-			return list2.FirstOrDefault((Track t) => t.Key == shownKey) ?? list2.FirstOrDefault((Track t) => t.IsCurrent) ?? list2[0];
+			return SourceSelection.Pick(sessions, settings, pinnedMusicSource, selectedMusicKey, includePaused, selectedMusicApp, selectedMusicSource);
 		}
 
 		private bool IsHidden(Track track)
