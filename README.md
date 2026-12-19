@@ -2,15 +2,15 @@
 
 [Русский](README.ru.md) · [Download the latest release](https://github.com/e3x4i/discord-nowcast-fix/releases/latest)
 
-**2.0.2 [TEST]** is available as a [prerelease](https://github.com/e3x4i/discord-nowcast-fix/releases/tag/v2.0.2). Playing media now takes priority over automatic application activities by default. In Activity → Configure music → Sources, choose a source to pin it immediately; the choice survives restarts. A missing pinned source is awaited rather than replaced. Return to Automatic selection to unpin it. The media-priority switch is under Behavior; apply music settings after changing it. Explicit custom statuses keep their priority. Version 2.0.0 remains the stable release while this version is tested.
+**2.0.1** is available as the [stable release](https://github.com/e3x4i/discord-nowcast-fix/releases/tag/v2.0.1). Playing media now takes priority over automatic application activities by default. In Activity → Configure music → Sources, choose a source to pin it immediately; the choice survives restarts. A missing pinned source is awaited rather than replaced. Return to Automatic selection to unpin it. The media-priority switch is under Behavior; apply music settings after changing it. Explicit custom statuses keep their priority.
 
 Show what is playing in Windows applications in your Discord activity. A Windows desktop fork of [the original Discord Nowcast by playsin](https://github.com/playsin333/discord-nowcast), maintained by **e3x4i**.
 
-Covers, custom pictures and automatic application icons no longer require an account in 2.0.2 [TEST]. Discord sign-in is optional and remains available for profile import.
+Covers, custom pictures and automatic application icons no longer require an account in 2.0.1. Discord sign-in is optional and remains available for profile import.
 
 ## Download
 
-Download **Discord-Nowcast-Fix-Setup-2.0.0.exe** from Releases. Choose **English** or **Russian** in the installer: the same language is used in the application. English is the default. Two portable ZIPs are also provided, one for each language. Extract the whole archive before starting `Nowcast.Fix.exe`.
+Download **Discord-Nowcast-Fix-Setup-2.0.1.exe** from Releases. Choose **English** or **Russian** in the installer: the same language is used in the application. English is the default. Two portable ZIPs are also provided, one for each language. Extract the whole archive before starting `Nowcast.Fix.exe`.
 
 Requires 64-bit Windows 10/11, .NET Framework 4.8 and the Discord desktop app. Windows media integration depends on the player exposing its current media session. There is no Linux build in this release. The executable is not code signed.
 

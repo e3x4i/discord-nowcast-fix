@@ -361,7 +361,7 @@
   "Выйти из аккаунта": "Sign out",
   "Аккаунт Nowcast · открыть меню": "Nowcast account · open menu",
   "Поддержка и новости": "Support and news",
-  "Nowcast 2.0 · сборка 3.4.2.20": "Nowcast Fix 2.0.2 [TEST]",
+  "Nowcast 2.0 · сборка 3.4.2.20": "Nowcast Fix 2.0.1",
   "Гость": "Guest",
   "Аккаунт Nowcast": "Nowcast account",
   "Nowcast 2.0 для Windows": "Nowcast Fix for Windows",
@@ -959,5 +959,5 @@
   "Выбранный источник закрепляется сразу и сохраняется после перезапуска. Если он недоступен, Nowcast ждёт его и не переключается на другие приложения.": "The selected source is pinned immediately and saved across restarts. When unavailable, Nowcast waits for it instead of switching to other applications.",
   "Приоритет видео и музыки": "Prefer playing video and music",
   "Воспроизводимое медиа важнее автоматических статусов приложений, включая Claude Code.": "Playing media takes priority over automatic application activities, including Claude Code.",
-  "Nowcast 2.0": "Nowcast Fix 2.0.2 [TEST]"
+  "Nowcast 2.0": "Nowcast Fix 2.0.1"
 }
