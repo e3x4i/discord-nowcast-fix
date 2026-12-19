@@ -122,7 +122,7 @@ namespace Nowcast
 				list.Add(new Dictionary<string, object>
 				{
 					{ "label", "Получить Nowcast" },
-					{ "url", "https://discord-nowcast.ru/" }
+					{ "url", "https://github.com/e3x4i/discord-nowcast-fix" }
 				});
 			}
 			string[][] array = ((!settings.LocalPro) ? new string[1][] { new string[2] { settings.Button2Label, settings.Button2Url } } : new string[2][]
@@ -177,7 +177,7 @@ namespace Nowcast
 				new Dictionary<string, object>
 				{
 					{ "label", "Получить Nowcast" },
-					{ "url", "https://discord-nowcast.ru/" }
+					{ "url", "https://github.com/e3x4i/discord-nowcast-fix" }
 				}
 			};
 			dictionary["details"] = Limit(title);
