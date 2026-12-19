@@ -1023,7 +1023,7 @@ UiLanguage.Observe(this);
 			{
 				Resources = (ResourceDictionary)XamlReader.Load((Stream)stream);
 			}
-			Title = "Nowcast Fix 2.0.1 [TEST]";
+			Title = "Nowcast Fix 2.0.2 [TEST]";
 			Width = 1280.0;
 			Height = 880.0;
 			MinWidth = 820.0;

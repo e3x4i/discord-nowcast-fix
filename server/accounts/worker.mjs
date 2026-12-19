@@ -206,6 +206,7 @@ export default {
   },
   async scheduled(event, env) {
     await env.DB.batch([
+      env.DB.prepare('DELETE FROM cover_upload_limits WHERE expires_at <= ?').bind(now()),
       env.DB.prepare('DELETE FROM login_flows WHERE expires_at <= ?').bind(now()),
       env.DB.prepare('DELETE FROM sessions WHERE expires_at <= ?').bind(now()),
       env.DB.prepare('DELETE FROM cover_chunks WHERE id IN (SELECT id FROM cover_objects WHERE expires_at <= ?)').bind(now()),

@@ -1,4 +1,4 @@
-#define AppVersion "2.0.1"
+#define AppVersion "2.0.2"
 [Setup]
 AppId={{8816365F-7C0D-4ABE-94EA-A35981E06CEF}
 AppName=Discord Nowcast Fix
@@ -10,7 +10,7 @@ AppSupportURL=https://github.com/e3x4i/discord-nowcast-fix/issues
 DefaultDirName={localappdata}\Programs\Discord Nowcast Fix
 DefaultGroupName=Discord Nowcast Fix
 PrivilegesRequired=lowest
-OutputDir=dist/2.0.1
+OutputDir=dist/2.0.2
 OutputBaseFilename=Discord-Nowcast-Fix-Setup-{#AppVersion}
 SetupIconFile=src\app.ico
 UninstallDisplayIcon={app}\Nowcast.Fix.exe

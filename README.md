@@ -2,9 +2,11 @@
 
 [Русский](README.ru.md) · [Download the latest release](https://github.com/e3x4i/discord-nowcast-fix/releases/latest)
 
-**2.0.1 [TEST]** is available as a [prerelease](https://github.com/e3x4i/discord-nowcast-fix/releases/tag/v2.0.1). Playing media now takes priority over automatic application activities by default. In Activity → Configure music → Sources, choose a source to pin it immediately; the choice survives restarts. A missing pinned source is awaited rather than replaced. Return to Automatic selection to unpin it. The media-priority switch is under Behavior; apply music settings after changing it. Explicit custom statuses keep their priority. Version 2.0.0 remains the stable release while this version is tested.
+**2.0.2 [TEST]** is available as a [prerelease](https://github.com/e3x4i/discord-nowcast-fix/releases/tag/v2.0.2). Playing media now takes priority over automatic application activities by default. In Activity → Configure music → Sources, choose a source to pin it immediately; the choice survives restarts. A missing pinned source is awaited rather than replaced. Return to Automatic selection to unpin it. The media-priority switch is under Behavior; apply music settings after changing it. Explicit custom statuses keep their priority. Version 2.0.0 remains the stable release while this version is tested.
 
 Show what is playing in Windows applications in your Discord activity. A Windows desktop fork of [the original Discord Nowcast by playsin](https://github.com/playsin333/discord-nowcast), maintained by **e3x4i**.
+
+Covers, custom pictures and automatic application icons no longer require an account in 2.0.2 [TEST]. Discord sign-in is optional and remains available for profile import.
 
 ## Download
 
@@ -18,7 +20,7 @@ Requires 64-bit Windows 10/11, .NET Framework 4.8 and the Discord desktop app. W
 - Grayscale interface with evenly spaced top tabs, a sliding selection indicator and animated page transitions.
 - Edit the active media title, artist, album and cover while retaining playback timing.
 - Save title cleanup rules, automatically remove common Rezka title clutter, and look up film posters on Wikipedia.
-- Use player covers, custom image files or image URLs. Cover uploads use the fork's own account service; sign in to upload covers.
+- Use player covers, custom image files or image URLs. Cover uploads work without signing in, through the fork's own service with upload and storage limits.
 - Discord sign-in and profile import through `nowcast.e3x4i.cc`.
 - Search a bundled cosmetics catalog; download selected assets and cache them locally. Preview avatar decorations, profile frames and effects inside Nowcast.
 - Custom statuses, application activity integrations, local statistics and startup settings, including starting in the tray at Windows login.

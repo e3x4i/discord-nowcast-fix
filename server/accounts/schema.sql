@@ -10,6 +10,11 @@ CREATE TABLE IF NOT EXISTS cover_chunks (
 );
 CREATE INDEX IF NOT EXISTS covers_expiry ON cover_objects(expires_at);
 
+CREATE TABLE IF NOT EXISTS cover_upload_limits (
+ bucket TEXT PRIMARY KEY, count INTEGER NOT NULL, expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cover_upload_limits_expiry ON cover_upload_limits(expires_at);
+
 CREATE TABLE IF NOT EXISTS accounts (
   discord_id TEXT PRIMARY KEY,
   username TEXT NOT NULL,

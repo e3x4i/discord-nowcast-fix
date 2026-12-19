@@ -45,7 +45,7 @@ namespace Nowcast
 		{
 			HttpClient httpClient = new HttpClient();
 			httpClient.Timeout = TimeSpan.FromSeconds(20.0);
-			httpClient.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "discord-nowcast-fix/2.0.0");
+			httpClient.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "discord-nowcast-fix/" + Program.Version);
 			httpClient.DefaultRequestHeaders.ExpectContinue = false;
 			return httpClient;
 		}
@@ -92,8 +92,7 @@ namespace Nowcast
 					}
 					headers.TryAddWithoutValidation("Content-Type", value);
 					httpRequestMessage.Content = byteArrayContent;
-                    httpRequestMessage.Headers.Authorization = new AuthenticationHeaderValue("Bearer", CoverSession());
-					httpRequestMessage.Headers.TryAddWithoutValidation("User-Agent", "discord-nowcast-fix/2.0.0");
+					httpRequestMessage.Headers.TryAddWithoutValidation("User-Agent", "discord-nowcast-fix/" + Program.Version);
 					if (query == "?kind=own")
 					{
 						httpRequestMessage.Headers.TryAddWithoutValidation("X-Nowcast-Installation", PictureInstallation.Installation());
@@ -135,16 +134,6 @@ namespace Nowcast
 			}
 			return false;
 		}
-
-        internal static string CoverSession()
-        {
-            var path=System.IO.Path.Combine(System.IO.Path.GetDirectoryName(AccountSessionStore.DefaultPath),"fix-account-session.bin");
-            if(!System.IO.File.Exists(path))throw new InvalidOperationException("Sign in to Nowcast Fix to upload covers.");
-            var bytes=System.Security.Cryptography.ProtectedData.Unprotect(System.IO.File.ReadAllBytes(path),null,System.Security.Cryptography.DataProtectionScope.CurrentUser);
-            var token=System.Text.Encoding.UTF8.GetString(bytes);
-            if(!Regex.IsMatch(token,"^[A-Za-z0-9_-]{43}$"))throw new InvalidOperationException("Sign in to Nowcast Fix again.");
-            return token;
-        }
 
 		private static string Short(string text)
 		{

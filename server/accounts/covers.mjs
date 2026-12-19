@@ -1,12 +1,30 @@
 const time=()=>Math.floor(Date.now()/1000);
 const reply=(error,status)=>new Response(error,{status});
+async function digest(value){return Bufferless(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)));}
+async function allowance(env,key,limit){
+ const row=await env.DB.prepare('INSERT INTO cover_upload_limits (bucket,count,expires_at) VALUES (?,1,?) ON CONFLICT(bucket) DO UPDATE SET count=count+1 RETURNING count')
+  .bind(key,time()+120).first();
+ return row.count<=limit;
+}
 export async function covers(request,env,url) {
  if(request.method==='POST'&&url.pathname==='/covers/upload') {
   const token=request.headers.get('Authorization')?.replace(/^Bearer /,'');
-  if(!/^[A-Za-z0-9_-]{43}$/.test(token||''))return reply('Sign in to Nowcast Fix first',401);
-  const digest=Bufferless(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)));
-  const owner=await env.DB.prepare('SELECT discord_id FROM sessions WHERE token_hash = ? AND expires_at > ?').bind(digest,time()).first();
-  if(!owner)return reply('Session expired; sign in again',401);
+  let owner;
+  if(token){
+   if(!/^[A-Za-z0-9_-]{43}$/.test(token))return reply('Invalid session',401);
+   owner=await env.DB.prepare('SELECT discord_id FROM sessions WHERE token_hash = ? AND expires_at > ?').bind(await digest(token),time()).first();
+   if(!owner)return reply('Session expired; sign in again',401);
+  }else{
+   const installation=request.headers.get('X-Nowcast-Client')||request.headers.get('X-Nowcast-Installation');
+   if(!/^[a-f0-9]{64}$/.test(installation||''))return reply('Valid installation identifier required',400);
+   const ip=request.headers.get('CF-Connecting-IP');
+   if(!ip)return reply('Upload connection unavailable',503);
+   owner={discord_id:'guest:'+await digest(ip+':'+Math.floor(time()/86400))};
+  }
+  const minute=Math.floor(time()/60);
+  if(!await allowance(env,'global:'+minute,120))return reply('Upload rate limit; try later',429);
+  const connection=request.headers.get('CF-Connecting-IP')||owner.discord_id;
+  if(!await allowance(env,'ip:'+minute+':'+await digest(connection),20))return reply('Upload rate limit; try later',429);
   const reader=request.body?.getReader();if(!reader)return reply('No image',400);
   let length=0;const parts=[];
   while(true){const {done,value}=await reader.read();if(done)break;length+=value.length;if(length>2097152){await reader.cancel();return reply('Image too large',413);}parts.push(value);}
