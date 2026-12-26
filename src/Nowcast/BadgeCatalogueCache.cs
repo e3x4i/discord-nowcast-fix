@@ -5,7 +5,7 @@ namespace Nowcast
 {
 	internal sealed class BadgeCatalogueCache
 	{
-		public int Version = 1;
+		public int Version = 2;
 
 		public DateTime FetchedAt;
 

@@ -9,6 +9,9 @@ src-tauri/src/history.rs: 5dfb8119d424eeb7662400a54add76355116b7ca
 src-tauri/dummy_src/dummy.rs: 58da57223326e42d687dae616aba3642067e433f
 
 Nowcast adaptation uses C#/.NET Framework and WPF instead of Rust/Tauri.
-Only native Windows process mode is included. RPC fallback, telemetry spoofing and account automation are not included.
+Includes native Windows process mode and an opt-in experimental local Discord RPC mode for catalogue titles without a Windows executable.
+The bundled public game catalogue was imported from the installed Mimic 1.3.3 public catalogue cache. The later public source was reviewed at c74ffe9.
+No Mimic account credentials, personal settings or history are distributed. Game names and icons remain the property of their respective owners.
+Telemetry spoofing and account automation are not included. Hours mode rotates one selected game at a time.
 Each generated helper is created suspended, assigned to a kill-on-close Job Object, then resumed. Assignment errors fail closed.
 Local history records completed holding intervals, not confirmed badge awards.

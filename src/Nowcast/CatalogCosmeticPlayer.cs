@@ -14,7 +14,9 @@ namespace Nowcast {
   sealed class Layer {internal CosmeticCatalogLayer Spec;internal List<DiscordBannerMotion.Frame> Frames;internal Image Image;internal int Length;}
   readonly Border target;readonly Canvas canvas=new Canvas {IsHitTestVisible=false};readonly DispatcherTimer timer=new DispatcherTimer {Interval=TimeSpan.FromMilliseconds(33)};
   readonly Stopwatch clock=new Stopwatch();readonly List<Layer> layers=new List<Layer>();CosmeticCatalogItem item;int version;string id;
-  internal CatalogCosmeticPlayer(Border target) {
+  readonly bool containFrame;
+  internal CatalogCosmeticPlayer(Border target,bool containFrame=false) {
+   this.containFrame=containFrame;
    this.target=target;timer.Tick+=delegate{Paint();};target.SizeChanged+=delegate{Paint();};
    target.IsVisibleChanged+=delegate{
     if(target.IsVisible&&layers.Count==0&&item!=null){var pending=item;Set(pending);}
@@ -48,8 +50,8 @@ namespace Nowcast {
     while(index+1<layer.Frames.Count&&frameTime>=layer.Frames[index].Delay){frameTime-=layer.Frames[index].Delay;index++;}
     layer.Image.Source=layer.Frames[index].Image;
     if(item.Kind=="frame") {
-     double scale=width/item.FrameWidth;layer.Image.Width=layer.Spec.Width*scale;layer.Image.Height=layer.Spec.Height*scale;
-     Canvas.SetLeft(layer.Image,-item.OverflowX*scale);Canvas.SetTop(layer.Image,layer.Spec.Anchor=="bottom"?height+item.OverflowBottom*scale-layer.Image.Height:-item.OverflowTop*scale);
+     double scale=width/(item.FrameWidth+(containFrame?item.OverflowX*2:0));layer.Image.Width=layer.Spec.Width*scale;layer.Image.Height=layer.Spec.Height*scale;
+     Canvas.SetLeft(layer.Image,containFrame?0:-item.OverflowX*scale);Canvas.SetTop(layer.Image,layer.Spec.Anchor=="bottom"?height+(containFrame?0:item.OverflowBottom*scale)-layer.Image.Height:(containFrame?0:-item.OverflowTop*scale));
     } else {layer.Image.Width=width;layer.Image.Height=height;Canvas.SetLeft(layer.Image,0);Canvas.SetTop(layer.Image,0);}
    }
   }

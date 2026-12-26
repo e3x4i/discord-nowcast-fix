@@ -75,83 +75,53 @@ namespace Nowcast
 			return value;
 		}
 
-		internal static List<BadgeGame> Parse(string text)
-		{
-			object[] array = new JavaScriptSerializer
-			{
-				MaxJsonLength = 40000000,
-				RecursionLimit = 40
-			}.DeserializeObject(text) as object[];
-			if (array == null || array.Length > 100000)
-			{
-				throw new InvalidDataException("Некорректный каталог игр.");
-			}
-			List<BadgeGame> list = new List<BadgeGame>();
-			HashSet<string> hashSet = new HashSet<string>();
-			object[] array2 = array;
-			for (int i = 0; i < array2.Length; i++)
-			{
-				Dictionary<string, object> dictionary = array2[i] as Dictionary<string, object>;
-				if (dictionary == null)
-				{
-					continue;
-				}
-				string text2 = Value(dictionary, "id") as string;
-				string text3 = Value(dictionary, "name") as string;
-				if (text2 == null || text2.Length == 0 || text2.Length > 24 || !text2.All(char.IsDigit) || string.IsNullOrWhiteSpace(text3) || text3.Length > 200 || !hashSet.Add(text2))
-				{
-					continue;
-				}
-				object[] array3 = Value(dictionary, "executables") as object[];
-				if (array3 == null)
-				{
-					continue;
-				}
-				Dictionary<string, object> dictionary2 = null;
-				string executable = null;
-				foreach (Dictionary<string, object> item in from x in array3.OfType<Dictionary<string, object>>()
-					orderby object.Equals(Value(x, "is_launcher"), true) ? 1 : 0
-					select x)
-				{
-					if (string.Equals(Value(item, "os") as string, "win32", StringComparison.OrdinalIgnoreCase))
-					{
-						string text4 = SafeRelativePath(Value(item, "name") as string);
-						if (text4 != null)
-						{
-							dictionary2 = item;
-							executable = text4;
-							break;
-						}
-					}
-				}
-				if (dictionary2 != null)
-				{
-					object[] array4 = Value(dictionary, "themes") as object[];
-					bool adult = array4 != null && array4.Any((object x) => string.Equals(x as string, "erotic", StringComparison.OrdinalIgnoreCase));
-					Dictionary<string, object> dictionary3 = Value(dictionary, "content_classification") as Dictionary<string, object>;
-					Dictionary<string, object> dictionary4 = ((dictionary3 == null) ? null : (Value(dictionary3, "agency_ratings") as Dictionary<string, object>));
-					Dictionary<string, object> dictionary5 = ((dictionary4 == null) ? null : (Value(dictionary4, "esrb") as Dictionary<string, object>));
-					if (dictionary5 != null && Convert.ToString(Value(dictionary5, "rating")) == "5")
-					{
-						adult = true;
-					}
-					string text5 = Value(dictionary2, "arguments") as string;
-					if (text5 != null && (text5.Length > 1000 || text5.Any((char c) => c < ' ')))
-					{
-						text5 = null;
-					}
-					list.Add(new BadgeGame
-					{
-						Id = text2,
-						Name = text3.Trim(),
-						Executable = executable,
-						Arguments = text5,
-						Adult = adult
-					});
-				}
-			}
-			return list.OrderBy((BadgeGame g) => g.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
-		}
+        internal static List<BadgeGame> Normalize(IEnumerable<BadgeGame> games)
+        {
+            var result=new List<BadgeGame>();var seen=new HashSet<string>();
+            foreach(var game in games) {
+                if(game==null||string.IsNullOrWhiteSpace(game.Id)||game.Id.Length>24||!game.Id.All(char.IsDigit)||string.IsNullOrWhiteSpace(game.Name)||game.Name.Length>200||!seen.Add(game.Id))continue;
+                game.Name=game.Name.Trim();game.Executable=SafeRelativePath(game.Executable);
+                game.Method=game.Executable==null?"rpc":"process";
+                if(!Regex.IsMatch(game.IconHash??"","^[a-f0-9]{32}$"))game.IconHash=null;
+                if(game.Arguments!=null&&(game.Arguments.Length>1000||game.Arguments.Any(c=>c<' ')))game.Arguments=null;
+                result.Add(game);
+            }
+            return result.OrderBy(g=>g.Name,StringComparer.CurrentCultureIgnoreCase).ToList();
+        }
+
+        internal static List<BadgeGame> Parse(string text)
+        {
+            var array=new JavaScriptSerializer {MaxJsonLength=40000000,RecursionLimit=40}.DeserializeObject(text) as object[];
+            if(array==null||array.Length>100000)throw new InvalidDataException("Некорректный каталог игр.");
+            var games=new List<BadgeGame>();
+            foreach(var d in array.OfType<Dictionary<string,object>>()) {
+                var executables=Value(d,"executables") as object[]??new object[0];
+                string exe=null,args=null;
+                foreach(var candidate in executables.OfType<Dictionary<string,object>>().OrderBy(x=>object.Equals(Value(x,"is_launcher"),true)?1:0)) {
+                    if(!string.Equals(Value(candidate,"os") as string,"win32",StringComparison.OrdinalIgnoreCase))continue;
+                    exe=SafeRelativePath(Value(candidate,"name") as string);
+                    if(exe!=null){args=Value(candidate,"arguments") as string;break;}
+                }
+                var themes=Value(d,"themes") as object[];
+                var classification=Value(d,"content_classification") as Dictionary<string,object>;
+                var agencies=classification==null?null:Value(classification,"agency_ratings") as Dictionary<string,object>;
+                var esrb=agencies==null?null:Value(agencies,"esrb") as Dictionary<string,object>;
+                games.Add(new BadgeGame {Id=Value(d,"id") as string,Name=Value(d,"name") as string,Executable=exe,Arguments=args,IconHash=(Value(d,"icon_hash")??Value(d,"icon")) as string,
+                    Adult=(themes!=null&&themes.Any(t=>string.Equals(t as string,"erotic",StringComparison.OrdinalIgnoreCase)))||(esrb!=null&&Convert.ToString(Value(esrb,"rating"))=="5")});
+            }
+            return Normalize(games);
+        }
+
+        internal static BadgeCatalogueCache Bundled()
+        {
+            var file=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"assets","badge-catalogue.json");
+            if(!File.Exists(file))return null;
+            var cache=new JavaScriptSerializer {MaxJsonLength=40000000}.Deserialize<BadgeCatalogueCache>(File.ReadAllText(file));
+            if(cache==null||cache.Games==null||cache.Version!=2)return null;
+            cache.Games=Normalize(cache.Games);return cache;
+        }
+
+        internal void ClearCache(){if(File.Exists(path))File.Delete(path);}
 
 		private BadgeCatalogueCache ReadCache()
 		{
@@ -169,14 +139,11 @@ namespace Nowcast
 				{
 					MaxJsonLength = 40000000
 				}.Deserialize<BadgeCatalogueCache>(File.ReadAllText(path));
-				if (badgeCatalogueCache == null || badgeCatalogueCache.Version != 1 || badgeCatalogueCache.Games == null)
+				if (badgeCatalogueCache == null || badgeCatalogueCache.Version != 2 || badgeCatalogueCache.Games == null)
 				{
 					return null;
 				}
-				badgeCatalogueCache.Games = (from g in badgeCatalogueCache.Games
-					where g != null && !string.IsNullOrWhiteSpace(g.Id) && g.Id.Length <= 24 && g.Id.All(char.IsDigit) && !string.IsNullOrWhiteSpace(g.Name) && !string.IsNullOrWhiteSpace(g.Executable) && SafeRelativePath(g.Executable) == g.Executable
-					group g by g.Id into g
-					select g.First()).ToList();
+                badgeCatalogueCache.Games=Normalize(badgeCatalogueCache.Games);
 				return (badgeCatalogueCache.Games.Count > 0) ? badgeCatalogueCache : null;
 			}
 			catch (Exception ex)
@@ -188,8 +155,8 @@ namespace Nowcast
 
 		internal async Task<List<BadgeGame>> Load(bool refresh, CancellationToken token)
 		{
-			BadgeCatalogueCache cache = await Task.Run(() => ReadCache(), token);
-			if (!refresh && cache != null && (DateTime.UtcNow - cache.FetchedAt).TotalHours < 12.0)
+			BadgeCatalogueCache cache = await Task.Run(() => ReadCache() ?? Bundled(), token);
+			if (!refresh && cache != null)
 			{
 				Note = "Сохранённый каталог · " + cache.FetchedAt.ToLocalTime().ToString("dd.MM HH:mm");
 				return cache.Games;

@@ -105,9 +105,11 @@ namespace Nowcast
         readonly CatalogBannerPlayer framePlayer,effectPlayer,profileFramePlayer;
         readonly CatalogCosmeticPlayer catalogFrame,catalogEffect,catalogAvatar;
         string previous;
+        internal CosmeticCatalogItem FrameItem;
+        internal event Action FrameChanged;
         int version;
         static readonly HttpClient Http=new HttpClient(new HttpClientHandler { AllowAutoRedirect=false }) { Timeout=TimeSpan.FromSeconds(12),MaxResponseContentBufferSize=2097152 };
-        internal CosmeticsPresenter(Border avatar,double size)
+        internal CosmeticsPresenter(Border avatar,double size,bool containProfileFrame=false)
         {
             AvatarView.Width=AvatarView.Height=size*1.2;
             AvatarView.HorizontalAlignment=HorizontalAlignment.Left;
@@ -116,13 +118,15 @@ namespace Nowcast
             AvatarView.Children.Add(avatar);AvatarView.Children.Add(decoration);
             framePlayer=new CatalogBannerPlayer(decoration);effectPlayer=new CatalogBannerPlayer(EffectLayer);
             profileFramePlayer=new CatalogBannerPlayer(ProfileFrameLayer,Stretch.Fill);
-            catalogFrame=new CatalogCosmeticPlayer(ProfileFrameLayer);catalogEffect=new CatalogCosmeticPlayer(EffectLayer);catalogAvatar=new CatalogCosmeticPlayer(decoration);
+            catalogFrame=new CatalogCosmeticPlayer(ProfileFrameLayer,containProfileFrame);catalogEffect=new CatalogCosmeticPlayer(EffectLayer);catalogAvatar=new CatalogCosmeticPlayer(decoration);
         }
         internal void Update(DiscordCosmetics data,CosmeticsState state)
         {
             data=data ?? new DiscordCosmetics();
             var key=new JavaScriptSerializer().Serialize(new { data,state.DecorationFile,state.EffectFile,state.ProfileFrameFile,state.CatalogFrameId,state.CatalogEffectId,state.CatalogAvatarId,state.ShowBadges,state.ShowDecoration });
             if(key==previous)return;previous=key;
+            FrameItem=string.IsNullOrEmpty(state.CatalogFrameId)?null:CosmeticCatalog.Installed(state.CatalogFrameId);
+            if(FrameChanged!=null)FrameChanged();
             int request=++version;
             framePlayer.Set(null);effectPlayer.Set(null);decoration.Background=null;EffectLayer.Background=null;
             profileFramePlayer.Set(null);ProfileFrameLayer.Background=null;

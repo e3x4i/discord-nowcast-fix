@@ -2,19 +2,25 @@
 
 [Русский](README.ru.md) · [Download the latest release](https://github.com/e3x4i/discord-nowcast-fix/releases/latest)
 
-**2.0.1** is available as the [stable release](https://github.com/e3x4i/discord-nowcast-fix/releases/tag/v2.0.1). Playing media now takes priority over automatic application activities by default. In Activity → Configure music → Sources, choose a source to pin it immediately; the choice survives restarts. A missing pinned source is awaited rather than replaced. Return to Automatic selection to unpin it. The media-priority switch is under Behavior; apply music settings after changing it. Explicit custom statuses keep their priority.
+**2.1.0** is available as the [stable release](https://github.com/e3x4i/discord-nowcast-fix/releases/tag/v2.1.0). Playing media now takes priority over automatic application activities by default. In Activity → Configure music → Sources, choose a source to pin it immediately; the choice survives restarts. A missing pinned source is awaited rather than replaced. Return to Automatic selection to unpin it. The media-priority switch is under Behavior; apply music settings after changing it. Explicit custom statuses keep their priority.
 
 Show what is playing in Windows applications in your Discord activity. A Windows desktop fork of [the original Discord Nowcast by playsin](https://github.com/playsin333/discord-nowcast), maintained by **e3x4i**.
 
-Covers, custom pictures and automatic application icons no longer require an account in 2.0.1. Discord sign-in is optional and remains available for profile import.
+Covers, custom pictures and automatic application icons no longer require an account in 2.1.0. Discord sign-in is optional and remains available for profile import.
 
 ## Download
 
-Download **Discord-Nowcast-Fix-Setup-2.0.1.exe** from Releases. Choose **English** or **Russian** in the installer: the same language is used in the application. English is the default. Two portable ZIPs are also provided, one for each language. Extract the whole archive before starting `Nowcast.Fix.exe`.
+Download **Discord-Nowcast-Fix-Setup-2.1.0.exe** from Releases. Choose **English** or **Russian** in the installer: the same language is used in the application. English is the default. Two portable ZIPs are also provided, one for each language. Extract the whole archive before starting `Nowcast.Fix.exe`.
 
 Requires 64-bit Windows 10/11, .NET Framework 4.8 and the Discord desktop app. Windows media integration depends on the player exposing its current media session. There is no Linux build in this release. The executable is not code signed.
 
 ## Features
+
+- Game studio with a bundled library of over 25,000 games, native-process and RPC/console filters, searchable names/IDs/EXEs and cached game icons.
+- Variety and sequential hours sessions, 1/2/4/8-hour presets, a custom timer, smart breaks and local history import/export. Experimental RPC is opt-in; completed intervals do not guarantee Discord badges.
+- ChatGPT desktop application detection with a bundled icon. Chat titles and message contents are not read.
+- Profile-frame spacing preserves decorative overflow while keeping names, hints and activity readable. Recycled game rows cancel obsolete image requests.
+- The original marketplace tab and its account-menu links have been removed. The separate local cosmetics catalog remains available.
 
 - Full English and Russian interface resources, including dialogs, tooltips and tray menus. User titles and media metadata keep their original language.
 - Grayscale interface with evenly spaced top tabs, a sliding selection indicator and animated page transitions.
@@ -26,7 +32,7 @@ Requires 64-bit Windows 10/11, .NET Framework 4.8 and the Discord desktop app. W
 - Custom statuses, application activity integrations, local statistics and startup settings, including starting in the tray at Windows login.
 - Automatic updates are disabled. Install future releases manually.
 
-Cosmetics are **local previews**: selecting an item does not purchase, unlock or apply a Discord decoration. Discord OAuth does not expose every profile effect. The public cosmetics catalog is a bundled third-party snapshot, so availability can change. The original marketplace is read-only; publishing to the original author's account service is not supported. Media art and external services depend on network availability and matching data.
+Cosmetics are **local previews**: selecting an item does not purchase, unlock or apply a Discord decoration. Discord OAuth does not expose every profile effect. The public cosmetics catalog is a bundled third-party snapshot, so availability can change. Media art and external services depend on network availability and matching data.
 
 ## Build
 

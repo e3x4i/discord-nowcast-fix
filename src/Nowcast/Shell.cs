@@ -221,7 +221,7 @@ namespace Nowcast
 
 		private System.Windows.Controls.Button ownTab;
 
-		private static readonly string[] RailSections = new string[8] { "Активность", "Мои статусы", "Приложения", "Значки", "Оформление", "Каталог", "Статистика", "Настройки" };
+		private static readonly string[] RailSections = new string[] { "Активность", "Мои статусы", "Приложения", "Значки", "Оформление", "Статистика", "Настройки" };
 
 		private Border navIndicator;
 
@@ -354,7 +354,7 @@ namespace Nowcast
 
 		private System.Windows.Controls.MenuItem accountImportDiscord;
 
-		private System.Windows.Controls.MenuItem accountModeration;
+
 
 		private System.Windows.Controls.Button accountButton;
 
@@ -1023,7 +1023,7 @@ UiLanguage.Observe(this);
 			{
 				Resources = (ResourceDictionary)XamlReader.Load((Stream)stream);
 			}
-			Title = "Nowcast Fix 2.0.1";
+			Title = "Nowcast Fix 2.1.0";
 			Width = 1280.0;
 			Height = 880.0;
 			MinWidth = 820.0;
@@ -1680,9 +1680,9 @@ UiLanguage.Observe(this);
 			BuildBadges();
 			BuildAccountProfile();
 			BuildProfile();
-			BuildMarketPage();
+
 			BuildStatistics();
-			BuildAuthorPage();
+
 			BuildSettings();
 			footer.BorderBrush = Brush("Line");
 			footer.BorderThickness = new Thickness(0.0, 1.0, 0.0, 0.0);
@@ -2003,7 +2003,7 @@ UiLanguage.Observe(this);
 				break;
 			}
 			button.Visibility = (Visibility)visibility3;
-			badgeFooter.Visibility = ((!(name == "Значки") || BadgeRunner == null) ? Visibility.Collapsed : Visibility.Visible);
+			badgeFooter.Visibility = Visibility.Collapsed;
 			((ScrollViewer)Controls["scroll"]).ScrollToTop();
 			RevealPanel(Pages[name]);
 			UpdatePositionTimer();
@@ -3312,14 +3312,6 @@ UiLanguage.Observe(this);
 			{
 				SelectSection("Профиль");
 			}));
-			menu.Items.Add(AccountMenuItem("Каталог", () =>
-			{
-				SelectSection("Каталог");
-			}));
-			accountModeration = AccountMenuItem("Модерация каталога ↗", () =>
-			{
-				Open("https://accounts.discord-nowcast.ru/accounts/admin");
-			});
 			accountDiscord = AccountMenuItem("Привязать Discord", () =>
 			{
 				LinkAccountProvider("discord");
@@ -3552,7 +3544,6 @@ UiLanguage.Observe(this);
 			accountLogout.Visibility = (flag ? Visibility.Collapsed : Visibility.Visible);
 			accountLogout.IsEnabled = accountOperation == null;
 			string text3 = NowcastAccountClient.Value(accountProfile, "role");
-			accountModeration.Visibility = ((!(text3 == "admin") && !(text3 == "moderator")) ? Visibility.Collapsed : Visibility.Visible);
 			UpdateMarketAccount();
 			UpdateProviderMenu(accountDiscord, "discord");
 			UpdateProviderMenu(accountGoogle, "google");
@@ -4293,10 +4284,6 @@ UiLanguage.Observe(this);
 			restore();
 			profileAccountAction = ActionButton((accountProfile == null) ? "Войти в Nowcast" : "Обновить данные аккаунта", ChangeAccountSession);
 			wrapPanel.Children.Add(profileAccountAction);
-			wrapPanel.Children.Add(ActionButton("Каталог", () =>
-			{
-				SelectSection("Каталог");
-			}));
 			editorCard.PreviewGotKeyboardFocus += delegate
 			{
 				if (accountProfile != null)
@@ -5975,328 +5962,7 @@ UiLanguage.Observe(this);
 			}
 		}
 
-		private void BuildBadges()
-		{
-			StackPanel stackPanel = Page("Значки");
-			stackPanel.MaxWidth = 1000.0;
-			stackPanel.HorizontalAlignment = System.Windows.HorizontalAlignment.Left;
-			SectionHeading(stackPanel, "Игровая активность", "Перебор игр для «Универсала» или удержание выбранных игр для «Времени в играх».");
-			TextBlock textBlock = TextLine("Discord сам решает, что засчитать. Локальный счётчик показывает обработку, а не выданные значки. Обновление значков может задерживаться. Не запускай этот режим рядом с играми с античитом.", 13.0, true);
-			textBlock.MaxWidth = 740.0;
-			textBlock.HorizontalAlignment = System.Windows.HorizontalAlignment.Left;
-			textBlock.Margin = new Thickness(0.0, 0.0, 0.0, 16.0);
-			stackPanel.Children.Add(textBlock);
-			BadgeOptions badgeOptions = new BadgeOptions();
-			try
-			{
-				BadgeRunner = new BadgeSession(BadgeFolder);
-				badgeCatalogue = new BadgeCatalogue(BadgeFolder);
-				string text = System.IO.Path.Combine(BadgeFolder, "options.json");
-				if (File.Exists(text) && new FileInfo(text).Length < 100000)
-				{
-					BadgeOptions badgeOptions2 = new JavaScriptSerializer().Deserialize<BadgeOptions>(File.ReadAllText(text));
-					if (badgeOptions2 != null)
-					{
-						badgeOptions = badgeOptions2;
-					}
-				}
-			}
-			catch (Exception ex)
-			{
-				stackPanel.Children.Add(TextLine(ex.Message, 14.0, false));
-				return;
-			}
-			foreach (string item in badgeOptions.Selected ?? new List<string>())
-			{
-				badgeSelection.Add(item);
-			}
-			StackPanel stackPanel2 = new StackPanel
-			{
-				MinWidth = 500.0,
-				MaxWidth = 640.0,
-				HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
-				Width = double.NaN
-			};
-			stackPanel.Children.Add(stackPanel2);
-			stackPanel2.Children.Add(TextLine("Режим", 13.0, true));
-			badgeMode = new System.Windows.Controls.ComboBox
-			{
-				Margin = new Thickness(0.0, 6.0, 0.0, 12.0)
-			};
-			badgeMode.Items.Add("Перебор игр");
-			badgeMode.Items.Add("Накопление часов");
-			badgeMode.SelectedIndex = (badgeOptions.Hours ? 1 : 0);
-			stackPanel2.Children.Add(badgeMode);
-			Controls["badgeMode"] = badgeMode;
-			Grid grid = new Grid();
-			for (int i = 0; i < 2; i++)
-			{
-				grid.ColumnDefinitions.Add(new ColumnDefinition());
-			}
-			for (int j = 0; j < 2; j++)
-			{
-				grid.RowDefinitions.Add(new RowDefinition
-				{
-					Height = GridLength.Auto
-				});
-			}
-			stackPanel2.Children.Add(grid);
-			badgeParallel = BadgeNumber(grid, 0, 0, "Одновременно · 1–20", badgeOptions.Parallel, "badgeParallel");
-			badgeHold = BadgeNumber(grid, 0, 1, "Удержание игры, секунды", badgeOptions.HoldSeconds, "badgeHold");
-			badgeLimit = BadgeNumber(grid, 1, 0, "Обработать игр за сессию", badgeOptions.Limit, "badgeLimit");
-			badgeDuration = BadgeNumber(grid, 1, 1, "Остановить через минут · 0 = вручную", badgeOptions.DurationMinutes, "badgeDuration");
-			badgeSkip = new System.Windows.Controls.CheckBox
-			{
-				Content = "Пропускать обработанные игры",
-				IsChecked = badgeOptions.SkipHistory
-			};
-			stackPanel2.Children.Add(badgeSkip);
-			badgeAdult = new System.Windows.Controls.CheckBox
-			{
-				Content = "Исключать игры 18+",
-				IsChecked = badgeOptions.ExcludeAdult
-			};
-			stackPanel2.Children.Add(badgeAdult);
-			System.Windows.Controls.CheckBox[] array = new System.Windows.Controls.CheckBox[2] { badgeSkip, badgeAdult };
-			foreach (System.Windows.Controls.CheckBox checkBox in array)
-			{
-				System.Windows.Controls.CheckBox c = checkBox;
-				c.Loaded += delegate
-				{
-					MoveSwitch(c, false);
-				};
-				c.Checked += delegate
-				{
-					MoveSwitch(c, true);
-				};
-				c.Unchecked += delegate
-				{
-					MoveSwitch(c, true);
-				};
-			}
-			WrapPanel wrapPanel = new WrapPanel
-			{
-				Margin = new Thickness(0.0, 12.0, 0.0, 12.0)
-			};
-			badgeLoad = ActionButton("Загрузить каталог", () =>
-			{
-				LoadBadgeCatalogue(false);
-			}, true);
-			wrapPanel.Children.Add(badgeLoad);
-			badgeRefresh = ActionButton("Обновить список", () =>
-			{
-				LoadBadgeCatalogue(true);
-			});
-			badgeRefresh.Visibility = Visibility.Collapsed;
-			wrapPanel.Children.Add(badgeRefresh);
-			badgeCancelLoad = ActionButton("Отменить", () =>
-			{
-				if (badgeLoadCancellation != null)
-				{
-					badgeLoadCancellation.Cancel();
-				}
-			});
-			badgeCancelLoad.Visibility = Visibility.Collapsed;
-			wrapPanel.Children.Add(badgeCancelLoad);
-			stackPanel.Children.Add(wrapPanel);
-			badgeNote = TextLine("Каталог ещё не загружен. Загружается публичный список Discord; токен не нужен.", 13.0, true);
-			badgeNote.Margin = new Thickness(0.0, 0.0, 0.0, 12.0);
-			stackPanel.Children.Add(badgeNote);
-			badgeSearch = new System.Windows.Controls.TextBox
-			{
-				MaxLength = 120,
-				Margin = new Thickness(0.0, 0.0, 0.0, 8.0)
-			};
-			AutomationProperties.SetName(badgeSearch, "Поиск игры");
-			stackPanel.Children.Add(TextLine("Поиск игры", 13.0, true));
-			stackPanel.Children.Add(badgeSearch);
-			badgeList = new System.Windows.Controls.ListBox
-			{
-				Height = 220.0,
-				Visibility = Visibility.Collapsed,
-				Background = Brush("Surface"),
-				Foreground = Brush("Ink"),
-				BorderBrush = Brush("Line"),
-				BorderThickness = new Thickness(1.0),
-				SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
-				HorizontalContentAlignment = System.Windows.HorizontalAlignment.Stretch
-			};
-			StyleBadgeList(badgeList);
-			VirtualizingPanel.SetIsVirtualizing(badgeList, true);
-			VirtualizingPanel.SetVirtualizationMode(badgeList, VirtualizationMode.Recycling);
-			ScrollViewer.SetCanContentScroll(badgeList, true);
-			stackPanel.Children.Add(badgeList);
-			Controls["badgeList"] = badgeList;
-			badgeEmpty = TextLine("По фильтрам ничего не найдено.", 13.0, true);
-			badgeEmpty.Margin = new Thickness(0.0, 5.0, 0.0, 8.0);
-			badgeEmpty.Visibility = Visibility.Collapsed;
-			stackPanel.Children.Add(badgeEmpty);
-			badgeSelected = TextLine("Выбрано: " + badgeSelection.Count + " / 20. Нажимай строки для выбора; выбор нужен для режима часов.", 12.0, true);
-			badgeSelected.Margin = new Thickness(0.0, 8.0, 0.0, 0.0);
-			stackPanel.Children.Add(badgeSelected);
-			badgeList.SelectionChanged += (object sender, SelectionChangedEventArgs e) =>
-			{
-				if (!badgeSelecting)
-				{
-					foreach (BadgeGame removedItem in e.RemovedItems)
-					{
-						badgeSelection.Remove(removedItem.Id);
-					}
-					foreach (BadgeGame addedItem in e.AddedItems)
-					{
-						if (badgeSelection.Count < 20)
-						{
-							badgeSelection.Add(addedItem.Id);
-						}
-						else
-						{
-							badgeSelecting = true;
-							badgeList.SelectedItems.Remove(addedItem);
-							badgeSelecting = false;
-						}
-					}
-					badgeSelected.Text = "Выбрано: " + badgeSelection.Count + " / 20. Выбор сохраняется при поиске.";
-				}
-			};
-			badgeSearch.TextChanged += delegate
-			{
-				badgeSearchTimer.Stop();
-				badgeSearchTimer.Start();
-			};
-			badgeSearchTimer.Tick += delegate
-			{
-				badgeSearchTimer.Stop();
-				FilterBadgeGames();
-			};
-			badgeAdult.Checked += delegate
-			{
-				FilterBadgeGames();
-			};
-			badgeAdult.Unchecked += delegate
-			{
-				FilterBadgeGames();
-			};
-			Border border = new Border
-			{
-				Background = Brush("Surface"),
-				CornerRadius = new CornerRadius(8.0),
-				Padding = new Thickness(18.0),
-				Margin = new Thickness(0.0, 20.0, 0.0, 16.0)
-			};
-			StackPanel stackPanel3 = (StackPanel)(border.Child = new StackPanel());
-			stackPanel.Children.Add(border);
-			badgeState = TextLine("Сессия не запущена", 16.0, false);
-			badgeCounts = TextLine("Локальная история: " + BadgeRunner.History.Copy().Count + " игр", 13.0, true);
-			badgeActive = TextLine("Активных процессов нет", 13.0, true);
-			badgeActive.Margin = new Thickness(0.0, 10.0, 0.0, 0.0);
-			badgeProgress = new System.Windows.Controls.ProgressBar
-			{
-				Style = (Style)FindResource("DashboardProgress"),
-				Visibility = Visibility.Collapsed,
-				Height = 4.0,
-				Minimum = 0.0,
-				Maximum = 1.0,
-				Foreground = Brush("Accent"),
-				Background = Brush("Line"),
-				Margin = new Thickness(0.0, 12.0, 0.0, 0.0)
-			};
-			stackPanel3.Children.Add(badgeState);
-			stackPanel3.Children.Add(badgeCounts);
-			stackPanel3.Children.Add(badgeActive);
-			stackPanel3.Children.Add(badgeProgress);
-			Controls["badgeState"] = badgeState;
-			WrapPanel wrapPanel2 = new WrapPanel();
-			badgeStart = ActionButton("Запустить", () =>
-			{
-				StartBadgeSession();
-			}, true);
-			badgePause = ActionButton("Пауза", () =>
-			{
-				if (BadgeRunner.IsPaused)
-				{
-					BadgeRunner.Resume();
-				}
-				else
-				{
-					BadgeRunner.Pause();
-				}
-				RefreshBadges();
-			});
-			badgeStop = ActionButton("Остановить", () =>
-			{
-				StopBadgeSession();
-			});
-			wrapPanel2.Children.Add(badgeStart);
-			wrapPanel2.Children.Add(badgePause);
-			wrapPanel2.Children.Add(badgeStop);
-			StackPanel stackPanel4 = new StackPanel();
-			TextBlock textBlock2 = TextLine("", 13.0, true);
-			textBlock2.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding("Text")
-			{
-				Source = badgeState
-			});
-			textBlock2.Margin = new Thickness(0.0, 0.0, 0.0, 10.0);
-			stackPanel4.Children.Add(textBlock2);
-			stackPanel4.Children.Add(wrapPanel2);
-			badgeFooter.Child = stackPanel4;
-			badgeFooter.BorderBrush = Brush("Line");
-			badgeFooter.BorderThickness = new Thickness(0.0, 1.0, 0.0, 0.0);
-			badgeFooter.Padding = new Thickness(0.0, 16.0, 0.0, 0.0);
-			Grid.SetRow(badgeFooter, 3);
-			body.Children.Add(badgeFooter);
-			WrapPanel wrapPanel3 = new WrapPanel
-			{
-				Margin = new Thickness(0.0, 20.0, 0.0, 16.0)
-			};
-			wrapPanel3.Children.Add(ActionButton("Импорт истории…", () =>
-			{
-				if (BadgeRunner.Busy)
-				{
-					throw new InvalidOperationException("Сначала останови сессию.");
-				}
-				Microsoft.Win32.OpenFileDialog openFileDialog = new Microsoft.Win32.OpenFileDialog
-				{
-					Filter = UiLanguage.T("История JSON|*.json")
-				};
-				if (openFileDialog.ShowDialog(this) == true)
-				{
-					BadgeRunner.History.Import(openFileDialog.FileName);
-					RefreshBadges();
-				}
-			}));
-			wrapPanel3.Children.Add(ActionButton("Экспорт истории…", () =>
-			{
-				Microsoft.Win32.SaveFileDialog saveFileDialog = new Microsoft.Win32.SaveFileDialog
-				{
-					Filter = UiLanguage.T("История JSON|*.json"),
-					FileName = "nowcast-badges-history.json"
-				};
-				if (saveFileDialog.ShowDialog(this) == true)
-				{
-					BadgeRunner.History.Export(saveFileDialog.FileName);
-				}
-			}));
-			wrapPanel3.Children.Add(ActionButton("Очистить историю…", () =>
-			{
-				if (BadgeRunner.Busy)
-				{
-					throw new InvalidOperationException("Сначала останови сессию.");
-				}
-				if (new DeletePresetDialog(this, "Очистить историю?", "Будет очищена только локальная история обработанных игр. Значки Discord не изменятся.", "Очистить историю").ShowDialog() == true)
-				{
-					BadgeRunner.History.Clear();
-					RefreshBadges();
-				}
-			}));
-			stackPanel.Children.Add(wrapPanel3);
-			stackPanel.Children.Add(TextLine("На основе mimic-discord · MIT, Timon2306. Создаются только собственные процессы в папке Nowcast. Кнопка остановки доступна и в трее. Таймер не считает время на паузе. При закрытии крестиком режим продолжает работу в трее; «Выйти» завершает все его процессы.", 12.0, true));
-			badgeMode.SelectionChanged += delegate
-			{
-				UpdateBadgeMode();
-			};
-			UpdateBadgeMode();
-			RefreshBadges();
-		}
+        private void BuildBadges(){BuildBadgeStudio();}
 
 		private System.Windows.Controls.TextBox BadgeNumber(Grid grid, int row, int column, string label, int value, string key)
 		{
@@ -6349,9 +6015,11 @@ UiLanguage.Observe(this);
 			badgeSelecting = true;
 			try
 			{
-				List<BadgeGame> list = badgeGames.Where((BadgeGame g) => (badgeAdult.IsChecked != true || !g.Adult) && (query.Length == 0 || g.Name.IndexOf(query, StringComparison.CurrentCultureIgnoreCase) >= 0)).ToList();
+				List<BadgeGame> list = badgeGames.Where((BadgeGame g) => (badgeAdult.IsChecked != true || !g.Adult) && (query.Length == 0 || g.Name.IndexOf(query, StringComparison.CurrentCultureIgnoreCase) >= 0 || g.Id.IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0 || (g.Executable??"").IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0) && (badgeCategory==null||badgeCategory.SelectedIndex==0||(badgeCategory.SelectedIndex==1?!g.IsRpc:g.IsRpc))).ToList();
 				badgeList.ItemsSource = list;
-				badgeList.Height = Math.Min(238, list.Count * 37 + 4);
+				badgeList.Height = 440;
+                badgeNote.Text="Всего: "+badgeGames.Count+" · нативных: "+badgeGames.Count(g=>!g.IsRpc)+" · RPC / консоли: "+badgeGames.Count(g=>g.IsRpc)+" · показано: "+list.Count;
+                badgeSelected.Text="Выбрано: "+badgeSelection.Count+" / 20";
 				badgeList.Visibility = ((list.Count <= 0) ? Visibility.Collapsed : Visibility.Visible);
 				badgeEmpty.Visibility = ((list.Count != 0 || badgeGames.Count <= 0) ? Visibility.Collapsed : Visibility.Visible);
 				badgeRefresh.Visibility = ((badgeGames.Count <= 0) ? Visibility.Collapsed : Visibility.Visible);
@@ -6394,7 +6062,7 @@ UiLanguage.Observe(this);
 				if (!quitting)
 				{
 					SetBadgeGames(list);
-					badgeNote.Text = badgeCatalogue.Note + " · Windows-игр: " + list.Count;
+					badgeNote.Text = badgeCatalogue.Note + " · игр: " + list.Count;
 				}
 			}
 			catch (OperationCanceledException)
@@ -6436,8 +6104,11 @@ UiLanguage.Observe(this);
 			badgeOptions.SkipHistory = badgeSkip.IsChecked == true;
 			badgeOptions.ExcludeAdult = badgeAdult.IsChecked == true;
 			badgeOptions.Selected = badgeSelection.ToList();
-			badgeOptions.Validate();
-			return badgeOptions;
+			badgeOptions.BetaEnabled=badgeBeta.IsChecked==true;
+            badgeOptions.Method=badgeStrategy.SelectedIndex==2?"rpc":badgeStrategy.SelectedIndex==1?"hybrid":"process";
+            badgeOptions.CooldownEnabled=badgeCooldown.IsChecked==true;badgeOptions.Jitter=badgeJitter.IsChecked==true;
+            if(!int.TryParse(badgeCooldownBatches.Text,out badgeOptions.CooldownBatches)||!int.TryParse(badgeCooldownSeconds.Text,out badgeOptions.CooldownSeconds))throw new InvalidDataException("Проверь интервалы перерывов.");
+            badgeOptions.Validate();return badgeOptions;
 		}
 
 		private async void StartBadgeSession()
@@ -6500,13 +6171,15 @@ UiLanguage.Observe(this);
 				SetIfChanged(badgeCounts, "Обработано: " + snapshot.Completed + " / " + snapshot.Total + " · ошибок/пропусков: " + snapshot.Failed + " · " + text + "\nЛокальная история: " + BadgeRunner.History.Count + " игр. Зачёт в Discord не подтверждён.");
 				SetIfChanged(badgeActive, (snapshot.Active.Length == 0) ? "Активных процессов нет" : string.Join("\n", snapshot.Active));
 				badgeProgress.Visibility = ((snapshot.Total <= 0) ? Visibility.Collapsed : Visibility.Visible);
-				badgeProgress.Value = ((snapshot.Total == 0) ? 0.0 : Math.Min(1.0, (double)snapshot.Completed / (double)snapshot.Total));
+				badgeProgress.IsIndeterminate=badgeMode.SelectedIndex==1 && busy && snapshot.Remaining==0;
+                badgeProgress.Value=badgeMode.SelectedIndex==1 && snapshot.Remaining>0 ? snapshot.Elapsed/(snapshot.Elapsed+snapshot.Remaining) : ((snapshot.Total==0)?0:Math.Min(1.0,(double)snapshot.Completed/snapshot.Total));
 				badgeStart.IsEnabled = !busy && !badgeStarting;
 				System.Windows.Controls.Button button = badgePause;
 				bool isEnabled = (badgeStop.IsEnabled = busy);
 				button.IsEnabled = isEnabled;
 				badgePause.Content = (BadgeRunner.IsPaused ? "Продолжить" : "Пауза");
-				System.Windows.Controls.ComboBox comboBox = badgeMode;
+				badgeStudioSettings.IsEnabled=!busy;
+                System.Windows.Controls.ComboBox comboBox = badgeMode;
 				isEnabled = (badgeList.IsEnabled = !busy);
 				comboBox.IsEnabled = isEnabled;
 				bool flag3 = badgeMode.SelectedIndex == 1;
@@ -8818,7 +8491,7 @@ UiLanguage.Observe(this);
 
 		private async void OpenMarketPage()
 		{
-			if (marketLoading || Program.Offline)
+			if (!Pages.ContainsKey("Каталог") || marketLoading || Program.Offline)
 			{
 				return;
 			}
@@ -8854,6 +8527,9 @@ UiLanguage.Observe(this);
 				marketStatus.Text = "";
 				RenderMarketMine(data);
 			}
+            catch (NowcastAccountClient.CatalogUnavailableException ex) {
+                if(owner==marketAccountKey)marketStatus.Text=accountProfile==null?ex.Message:"Каталог временно недоступен. Вход в Nowcast Fix сохранён.";
+            }
 			catch (UnauthorizedAccessException)
 			{
 				if (!(owner != marketAccountKey))
@@ -9617,6 +9293,10 @@ UiLanguage.Observe(this);
 			preview.BorderBrush = Brush("Line");
 			preview.BorderThickness = new Thickness(1.0);
 			preview.Child = grid;
+            grid.Tag="ActivityProfilePreviewLayers";
+            grid.SizeChanged+=delegate {
+                grid.Clip=new RectangleGeometry(new Rect(0,0,Math.Max(1,grid.ActualWidth),Math.Max(1,grid.ActualHeight)),13,13);
+            };
 			preview.MouseLeave += delegate
 			{
 				StopDiscordMotion();
@@ -9725,6 +9405,7 @@ UiLanguage.Observe(this);
             System.Windows.Controls.Panel.SetZIndex(discordCosmetics.EffectLayer,10);
             Grid.SetRowSpan(discordCosmetics.ProfileFrameLayer,3);grid.Children.Add(discordCosmetics.ProfileFrameLayer);
             System.Windows.Controls.Panel.SetZIndex(discordCosmetics.ProfileFrameLayer,11);
+            new ProfileFrameHost(preview,grid,discordCosmetics);
 			StackPanel stackPanel = new StackPanel
 			{
 				Margin = new Thickness(0.0, 6.0, 8.0, 0.0)
@@ -10449,12 +10130,18 @@ UiLanguage.Observe(this);
 			};
 			var appearanceCosmetics=new CosmeticsPresenter(avatar,72);
             stackPanel3.Children.Add(appearanceCosmetics.AvatarView);
-            var appearanceLayers=new Grid { ClipToBounds=false };
+            var appearanceLayers=new Grid { ClipToBounds=false,Tag="AppearancePreviewLayers" };
             previewCard.Child=null;appearanceLayers.Children.Add(stackPanel2);
             appearanceLayers.Children.Add(appearanceCosmetics.EffectLayer);
             appearanceLayers.Children.Add(appearanceCosmetics.ProfileFrameLayer);previewCard.Child=appearanceLayers;
+            var appearanceFrameHost=new ProfileFrameHost(previewCard,appearanceLayers,appearanceCosmetics);
+            appearanceLayers.SizeChanged+=delegate {
+                double width=Math.Max(1,appearanceLayers.ActualWidth),height=Math.Max(1,appearanceLayers.ActualHeight);
+                appearanceLayers.Clip=new RectangleGeometry(new Rect(0,0,width,height),11,11);
+                banner.Height=Math.Round(width*0.4);
+            };
 			TextBlock profileName = TextLine("Профиль Discord", 20.0, false);
-			profileName.FontWeight = FontWeights.SemiBold;
+			profileName.FontWeight = FontWeights.SemiBold; profileName.TextWrapping=TextWrapping.NoWrap; profileName.TextTrimming=TextTrimming.CharacterEllipsis;
 			stackPanel3.Children.Add(profileName);
             stackPanel3.Children.Add(appearanceCosmetics.Badges);
 			TextBlock previewHint = TextLine("Предпросмотр набора · изменения ещё не применены в Discord", 11.0, true);
@@ -10533,10 +10220,10 @@ UiLanguage.Observe(this);
 				}
 				shownImageVersion = appearanceImageVersion;
 				SolidColorBrush solidColorBrush = PaintProfile(color, profileName, description, previewHint);
-				Border border = previewCard;
+				Border border = appearanceFrameHost.Card;
 				System.Windows.Media.Brush background = (avatar.BorderBrush = solidColorBrush);
 				border.Background = background;
-				previewCard.BorderBrush = Brush("Line");
+				border.BorderBrush = Brush("Line");
 				banner.Background = savedBannerBrush ?? ((linkedDiscordBanner == null) ? Brush("Raised") : new ImageBrush(linkedDiscordBanner)
 				{
 					Stretch = Stretch.UniformToFill

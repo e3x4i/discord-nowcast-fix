@@ -7,6 +7,7 @@ namespace Nowcast
 		internal IntPtr Handle;
 
 		internal int Id;
+		internal BadgeRpc Rpc;
 
 		internal bool Alive
 		{
@@ -14,7 +15,7 @@ namespace Nowcast
 			{
 				if (Handle != IntPtr.Zero)
 				{
-					return BadgeProcessGroup.WaitForSingleObject(Handle, 0u) == 258;
+					return BadgeProcessGroup.WaitForSingleObject(Handle, 0u) == 258 && (Rpc == null || Rpc.Alive);
 				}
 				return false;
 			}
@@ -22,6 +23,7 @@ namespace Nowcast
 
 		public void Dispose()
 		{
+			if(Rpc!=null){Rpc.Dispose();Rpc=null;}
 			if (!(Handle == IntPtr.Zero))
 			{
 				if (Alive)

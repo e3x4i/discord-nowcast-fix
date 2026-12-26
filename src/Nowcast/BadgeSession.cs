@@ -121,7 +121,8 @@ namespace Nowcast
 		internal static List<BadgeGame> SelectGames(IEnumerable<BadgeGame> all, BadgeOptions options, HashSet<string> past)
 		{
 			options.Validate();
-			IEnumerable<BadgeGame> pool = all.Where((BadgeGame g) => g != null && !string.IsNullOrWhiteSpace(g.Executable) && BadgeCatalogue.SafeRelativePath(g.Executable) == g.Executable && (!options.ExcludeAdult || !g.Adult));
+			IEnumerable<BadgeGame> pool = all.Where(g => g != null && (!options.ExcludeAdult || !g.Adult) &&
+                (g.IsRpc ? options.BetaEnabled && options.Method != "process" : options.Method != "rpc" && !string.IsNullOrWhiteSpace(g.Executable) && BadgeCatalogue.SafeRelativePath(g.Executable)==g.Executable));
 			if (options.Hours)
 			{
 				pool = (from id in options.Selected
@@ -163,17 +164,7 @@ namespace Nowcast
 				{
 					throw new InvalidOperationException("Нет подходящих игр: проверь выбор, фильтры и историю.");
 				}
-				BadgeOptions copy = new BadgeOptions
-				{
-					Hours = options.Hours,
-					Parallel = options.Parallel,
-					HoldSeconds = options.HoldSeconds,
-					Limit = options.Limit,
-					DurationMinutes = options.DurationMinutes,
-					SkipHistory = options.SkipHistory,
-					ExcludeAdult = options.ExcludeAdult,
-					Selected = new List<string>(options.Selected)
-				};
+                BadgeOptions copy = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<BadgeOptions>(new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(options));
 				cancel = (paused = false);
 				clock.Reset();
 				clock.Start();
@@ -257,16 +248,16 @@ namespace Nowcast
 				Directory.CreateDirectory(path);
 				using (BadgeProcessGroup badgeProcessGroup = new BadgeProcessGroup())
 				{
-					int num3 = 0;
+					int num3 = 0; int rotationIndex=0; var completedIds=new HashSet<string>();
 					while (pending.Count > 0 && !cancel && !TimeUp(options))
 					{
 						HashSet<string> hashSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 						List<BadgeGame> list2 = new List<BadgeGame>();
-						foreach (BadgeGame item in pending)
+						foreach (BadgeGame item in pending.Skip(options.Hours ? rotationIndex % pending.Count : 0))
 						{
-							if (list2.Count < (options.Hours ? 20 : options.Parallel))
+							if (list2.Count < (options.Hours ? 1 : options.Parallel))
 							{
-								if (hashSet.Add(Path.GetFileName(item.Executable)))
+								if (hashSet.Add(item.IsRpc ? "rpc:"+item.Id : Path.GetFileName(item.Executable)))
 								{
 									list2.Add(item);
 								}
@@ -274,11 +265,7 @@ namespace Nowcast
 							}
 							break;
 						}
-						if (options.Hours && list2.Count != pending.Count)
-						{
-							throw new InvalidOperationException("У выбранных игр совпадают имена EXE. Оставь по одной игре с каждым именем.");
-						}
-						double num4 = 0.0;
+						bool launchedAny=false; double num4 = 0.0; double hold=options.Hours ? options.RotationMinutes*60 : options.HoldSeconds+(options.Jitter ? num3%3+1 : 0);
 						while (!cancel && !TimeUp(options))
 						{
 							if (paused)
@@ -306,7 +293,7 @@ namespace Nowcast
 									{
 										break;
 									}
-									Process[] processesByName = Process.GetProcessesByName(Path.GetFileNameWithoutExtension(item2.Executable));
+									Process[] processesByName = (item2.IsRpc ? new Process[0] : Process.GetProcessesByName(Path.GetFileNameWithoutExtension(item2.Executable)));
 									bool flag2 = processesByName.Length != 0;
 									Process[] array = processesByName;
 									for (int i = 0; i < array.Length; i++)
@@ -321,7 +308,10 @@ namespace Nowcast
 									}
 									try
 									{
-										list.Add(Tuple.Create(item2, badgeProcessGroup.Launch(item2, path, helper)));
+										var launch=item2.IsRpc ? new BadgeGame {Id=item2.Id,Name=item2.Name,Executable="rpc\\"+item2.Id+".exe"} : item2;
+                                    var child=badgeProcessGroup.Launch(launch,path,helper);
+                                    try {if(item2.IsRpc)child.Rpc=new BadgeRpc(item2,child.Id);list.Add(Tuple.Create(item2,child));launchedAny=true;}
+                                    catch {child.Dispose();throw;}
 									}
 									catch (Exception ex)
 									{
@@ -336,7 +326,7 @@ namespace Nowcast
 								}
 								if (list.Count == 0)
 								{
-									throw new InvalidOperationException("Не удалось запустить процессы. " + snapshot.Message);
+									break;
 								}
 							}
 							double elapsed = Elapsed;
@@ -348,7 +338,7 @@ namespace Nowcast
 							{
 								throw new InvalidOperationException("Один из процессов завершился. Сессия остановлена; незавершённый интервал не добавлен в историю.");
 							}
-							if (!options.Hours && num4 >= (double)options.HoldSeconds)
+							if (num4 >= hold)
 							{
 								break;
 							}
@@ -357,27 +347,24 @@ namespace Nowcast
 								throw new InvalidOperationException("Discord закрыт. Сессия остановлена.");
 							}
 						}
-						if (!cancel && !paused && list.Count > 0 && ((!options.Hours && num4 >= (double)options.HoldSeconds) || (options.Hours && TimeUp(options))))
+						if (!cancel && !paused && list.Count > 0 && (num4 >= hold || (options.Hours && TimeUp(options) && num4 > 0)))
 						{
 							history.Record(list.Select((Tuple<BadgeGame, BadgeChild> x) => x.Item1.Id));
-							num += list.Count;
+							foreach(var finished in list)completedIds.Add(finished.Item1.Id); num=completedIds.Count;
 						}
 						KillBatch(badgeProcessGroup, list);
-						if (options.Hours)
-						{
-							break;
-						}
+						if (options.Hours) {if(launchedAny)rotationIndex++;else foreach(var failed in list2)pending.Remove(failed);continue;}
 						foreach (BadgeGame item3 in list2)
 						{
 							pending.Remove(item3);
 						}
 						num3++;
-						if (num3 % 25 == 0 && pending.Count > 0 && !cancel && !TimeUp(options))
+						if (options.CooldownEnabled && num3 % options.CooldownBatches == 0 && pending.Count > 0 && !cancel && !TimeUp(options))
 						{
-							double num5 = Elapsed + 30.0;
+							double num5 = Elapsed + options.CooldownSeconds;
 							while (Elapsed < num5 && !cancel && !paused && !TimeUp(options))
 							{
-								Publish("running", "Перерыв между сериями · 30 с", list, num, count, num2, options);
+								Publish("running", "Перерыв между сериями · " + options.CooldownSeconds + " с", list, num, count, num2, options);
 								wake.WaitOne(1000);
 							}
 						}

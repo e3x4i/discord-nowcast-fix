@@ -11,7 +11,7 @@ namespace Nowcast
 {
 	internal static class AppCatalog
 	{
-		internal static readonly CatalogApp[] All = new CatalogApp[146]
+		internal static readonly CatalogApp[] All = new CatalogApp[147]
 		{
 			new CatalogApp("fl-studio", "FL Studio", "Музыка", "FL|FL64|FL64 (scaled)"),
 			new CatalogApp("ableton-live", "Ableton Live", "Музыка", "Ableton Live 12 Suite|Ableton Live 12 Standard|Ableton Live 12 Intro|Ableton Live 11 Suite|Ableton Live 11 Standard"),
@@ -64,6 +64,7 @@ namespace Nowcast
 			new CatalogApp("affinity-publisher", "Affinity Publisher", "Графика и видео", "Publisher"),
 			new CatalogApp("obs-studio", "OBS Studio", "Графика и видео", "obs64|obs32"),
 			new CatalogApp("claude-code", "Claude Code", "Код", "claude"),
+            new CatalogApp("chatgpt", "ChatGPT", "Инструменты", "ChatGPT"),
 			new CatalogApp("codex", "Codex (Desktop / CLI)", "Код", "Codex"),
 			new CatalogApp("pi", "Pi CLI", "Код", "pi"),
 			new CatalogApp("opencode", "OpenCode", "Код", "opencode"),

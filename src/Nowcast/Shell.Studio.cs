@@ -10,7 +10,7 @@ namespace Nowcast
 {
     internal sealed partial class Shell
     {
-        private readonly System.Windows.Controls.Primitives.UniformGrid topTabs=new System.Windows.Controls.Primitives.UniformGrid { Columns=8 };
+        private readonly System.Windows.Controls.Primitives.UniformGrid topTabs=new System.Windows.Controls.Primitives.UniformGrid { Columns=RailSections.Length };
         private readonly Grid topTabTrack=new Grid();
         private int pageDirection=1;
         private bool navMoveQueued;
@@ -98,6 +98,8 @@ namespace Nowcast
             if(studioAppearance==null)return;
             bool sideBySide=body.Width>=920;
             studioAppearance.Width=Math.Max(1,body.Width-40);
+            var page=studioAppearance.Parent as StackPanel;
+            if(page!=null)page.Width=studioAppearance.Width;
             studioAppearance.ColumnDefinitions[0].Width=sideBySide?new GridLength(340):new GridLength(1,GridUnitType.Star);
             studioAppearance.ColumnDefinitions[1].Width=new GridLength(sideBySide?24:0);
             studioAppearance.ColumnDefinitions[2].Width=sideBySide?new GridLength(1,GridUnitType.Star):new GridLength(0);
@@ -105,7 +107,7 @@ namespace Nowcast
             studioAppearanceEditor.Margin=new Thickness(0,sideBySide?0:20,0,0);
             studioAppearancePreview.MaxWidth=sideBySide?double.PositiveInfinity:400;
             studioAppearancePreview.HorizontalAlignment=HorizontalAlignment.Left;
-            studioAppearancePreview.Width=sideBySide?340:Math.Min(400,body.Width-8);
+            studioAppearancePreview.Width=sideBySide?340:Math.Min(400,studioAppearance.Width);
         }
 
         private void UpdateTopNavigation(string name)

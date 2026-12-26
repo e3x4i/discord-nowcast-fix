@@ -18,6 +18,9 @@ namespace Nowcast
 {
 	internal sealed class NowcastAccountClient
 	{
+        internal sealed class CatalogUnavailableException : IOException {
+            internal CatalogUnavailableException() : base("Каталог временно недоступен.") {}
+        }
 		internal const string Site = AccountClient.Origin;
 
 		private static readonly HttpClient Http = new HttpClient(new HttpClientHandler
@@ -158,18 +161,6 @@ namespace Nowcast
 			if (query.Length > 0)
 			{
 				path = path + "&q=" + Uri.EscapeDataString(query);
-			}
-			if (includeMine && HasSession)
-			{
-				try
-				{
-					return await Request(HttpMethod.Get, path, null, true, cancellation);
-				}
-				catch (UnauthorizedAccessException)
-				{
-				}
-				await Profile(cancellation);
-				return await Request(HttpMethod.Get, path, null, true, cancellation);
 			}
 			return await Request(HttpMethod.Get, path, null, false, cancellation);
 		}
@@ -330,9 +321,10 @@ namespace Nowcast
 				}
 				using (HttpResponseMessage response = await transport.SendAsync(request, cancellation))
 				{
-					if (response.StatusCode == HttpStatusCode.Unauthorized)
+					if (response.StatusCode == HttpStatusCode.Unauthorized || response.StatusCode == HttpStatusCode.Forbidden)
 					{
-						throw new UnauthorizedAccessException("Сессия истекла.");
+                        // This is the upstream public catalog, not our account authority.
+                        throw new CatalogUnavailableException();
 					}
 					if (response.StatusCode == HttpStatusCode.Forbidden && path == "/identities/discord/link")
 					{

@@ -28,6 +28,8 @@ namespace Nowcast
         static readonly DependencyPropertyDescriptor TextDescriptor=DependencyPropertyDescriptor.FromProperty(TextBlock.TextProperty,typeof(TextBlock));
         static readonly DependencyPropertyDescriptor AccessDescriptor=DependencyPropertyDescriptor.FromProperty(AccessText.TextProperty,typeof(AccessText));
         static readonly DependencyPropertyDescriptor ContentDescriptor=DependencyPropertyDescriptor.FromProperty(ContentControl.ContentProperty,typeof(ContentControl));
+        static readonly DependencyPropertyDescriptor PresenterDescriptor=DependencyPropertyDescriptor.FromProperty(ContentPresenter.ContentProperty,typeof(ContentPresenter));
+        static readonly DependencyPropertyDescriptor HeaderDescriptor=DependencyPropertyDescriptor.FromProperty(HeaderedItemsControl.HeaderProperty,typeof(HeaderedItemsControl));
 
         internal static void Initialize(string[] args)
         {
@@ -47,6 +49,7 @@ namespace Nowcast
             EventManager.RegisterClassHandler(typeof(FrameworkElement),FrameworkElement.LoadedEvent,new RoutedEventHandler(Loaded),true);
             EventManager.RegisterClassHandler(typeof(FrameworkElement),FrameworkElement.UnloadedEvent,new RoutedEventHandler(Unloaded),true);
             EventManager.RegisterClassHandler(typeof(Window),FrameworkElement.LoadedEvent,new RoutedEventHandler(WindowLoaded),true);
+            EventManager.RegisterClassHandler(typeof(System.Windows.Controls.ContextMenu),System.Windows.Controls.ContextMenu.OpenedEvent,new RoutedEventHandler(MenuOpened),true);
         }
 
         internal static string T(string text)
@@ -73,6 +76,14 @@ namespace Nowcast
         internal static Window CreateWindow() {var window=new Window();Observe(window);return window;}
 
         static void WindowLoaded(object sender,RoutedEventArgs args) {WatchTree((DependencyObject)sender);}
+        static void MenuOpened(object sender,RoutedEventArgs args) {
+            var menu=(System.Windows.Controls.ContextMenu)sender;
+            menu.Dispatcher.BeginInvoke(new Action(delegate {RefreshMenuTree(menu);}),System.Windows.Threading.DispatcherPriority.Loaded);
+        }
+        static void RefreshMenuTree(DependencyObject node) {
+            var element=node as FrameworkElement;if(element!=null){Apply(element);Loaded(element,null);}
+            for(int i=0;i<VisualTreeHelper.GetChildrenCount(node);i++)RefreshMenuTree(VisualTreeHelper.GetChild(node,i));
+        }
         internal static void WatchTree(DependencyObject node) {
             var element=node as FrameworkElement;
             if(element!=null)Loaded(element,null);
@@ -85,17 +96,32 @@ namespace Nowcast
             Apply(element);element.SetValue(HookedProperty,true);
             if(element is TextBlock)TextDescriptor.AddValueChanged(element,Changed);
             else if(element is AccessText)AccessDescriptor.AddValueChanged(element,Changed);
+            else if(element is ContentPresenter)PresenterDescriptor.AddValueChanged(element,Changed);
             else if(element is ContentControl && !(element is Window))ContentDescriptor.AddValueChanged(element,Changed);
+            var combo=element as System.Windows.Controls.ComboBox;
+            if(combo!=null)combo.DropDownOpened+=DropDownOpened;
+            if(element is HeaderedItemsControl)HeaderDescriptor.AddValueChanged(element,Changed);
         }
         static void Unloaded(object sender,RoutedEventArgs args)
         {
             var element=sender as FrameworkElement;if(element==null||!(bool)element.GetValue(HookedProperty))return;
             if(element is TextBlock)TextDescriptor.RemoveValueChanged(element,Changed);
             else if(element is AccessText)AccessDescriptor.RemoveValueChanged(element,Changed);
+            else if(element is ContentPresenter)PresenterDescriptor.RemoveValueChanged(element,Changed);
             else if(element is ContentControl && !(element is Window))ContentDescriptor.RemoveValueChanged(element,Changed);
+            var combo=element as System.Windows.Controls.ComboBox;
+            if(combo!=null)combo.DropDownOpened-=DropDownOpened;
+            if(element is HeaderedItemsControl)HeaderDescriptor.RemoveValueChanged(element,Changed);
             element.SetValue(HookedProperty,false);
         }
         static void Changed(object sender,EventArgs args) {if(!updating)Apply(sender as FrameworkElement);}
+        static void DropDownOpened(object sender,EventArgs args) {
+            var combo=(System.Windows.Controls.ComboBox)sender;
+            combo.Dispatcher.BeginInvoke(new Action(delegate {
+                var popup=combo.Template.FindName("PART_Popup",combo) as System.Windows.Controls.Primitives.Popup;
+                if(popup!=null&&popup.Child!=null)WatchTree(popup.Child);
+            }),System.Windows.Threading.DispatcherPriority.Loaded);
+        }
         static void Apply(FrameworkElement element)
         {
             if(element==null||IsUserText(element)||updating)return;
@@ -103,7 +129,8 @@ namespace Nowcast
             try {
                 var text=element as TextBlock;if(text!=null)text.SetCurrentValue(TextBlock.TextProperty,T(text.Text));
                 var access=element as AccessText;if(access!=null)access.SetCurrentValue(AccessText.TextProperty,T(access.Text));
-                var content=element as ContentControl;if(content!=null && content.Content is string)content.SetCurrentValue(ContentControl.ContentProperty,T((string)content.Content));
+                var presenter=element as ContentPresenter;if(presenter!=null && presenter.Content is string)presenter.SetCurrentValue(ContentPresenter.ContentProperty,T((string)presenter.Content));
+                var content=element as ContentControl;if(content!=null && !(content is ComboBoxItem) && content.Content is string)content.SetCurrentValue(ContentControl.ContentProperty,T((string)content.Content));
                 var header=element as HeaderedContentControl;if(header!=null && header.Header is string)header.SetCurrentValue(HeaderedContentControl.HeaderProperty,T((string)header.Header));
                 var menu=element as HeaderedItemsControl;if(menu!=null && menu.Header is string)menu.SetCurrentValue(HeaderedItemsControl.HeaderProperty,T((string)menu.Header));
                 if(element.ToolTip is string)element.ToolTip=T((string)element.ToolTip);
